@@ -610,3 +610,17 @@ body{transition:background-color .3s,color .3s}
   .chat.panel.in-call .bar{padding:10px 14px;height:auto;flex:none;align-items:center}
   .chat.panel.in-call .bar .who{align-self:center;margin:0}
 }
+
+/* Phones: keep the top bar on one row, and leave room in the footer for the AI button */
+@media(max-width:520px){
+  .nav .wrap{flex-wrap:nowrap;gap:8px;padding:10px 14px}
+  .nav .brand{font-size:16px;gap:8px;white-space:nowrap;min-width:0}
+  .nav ul{flex-wrap:nowrap;gap:8px}
+  .nav .btn{min-height:38px;padding:8px 13px;font-size:14px;white-space:nowrap}
+  .theme-toggle{width:38px;height:38px}
+  .footer{padding-bottom:96px}
+}
+@media(max-width:340px){.nav .brand{font-size:0;gap:0}}
+.teaser.greet .langs.all{max-height:190px;overflow-y:auto;padding-right:2px}
+.teaser.greet .langs button.more{border-style:dashed;color:var(--soft)}
+.teaser.greet .any{margin:8px 0 0;font-size:13px;color:var(--soft)}

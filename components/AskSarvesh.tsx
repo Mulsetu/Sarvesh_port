@@ -1,7 +1,12 @@
 "use client";
 import { useEffect, useRef, useState } from "react";
 import { person } from "@/content/profile";
-import { LiveCall, type CallState } from "@/lib/live";
+import type { LiveCall, CallState } from "@/lib/live";
+
+// The voice-call code (Gemini Live SDK, ~90 KB) loads just after the page shows, not with it.
+type LiveMod = typeof import("@/lib/live");
+let liveMod: LiveMod | null = null;
+const loadLive = () => import("@/lib/live").then(m => (liveMod = m));
 
 type Lead = { type: string; name: string; email: string; phone: string; company: string; country: string; need: string; budget: string; timeline: string };
 type Msg = { role: "user" | "assistant"; content: string; book?: boolean; error?: boolean; chips?: string[]; lead?: Lead; voice?: boolean };
@@ -29,10 +34,32 @@ function chatId() {
   } catch { return ""; }
 }
 const bookHref = person.booking || person.whatsapp;
+// Quick-start buttons on the greeting card. The voice agent understands far more; visitors can also just speak.
+// The first 6 show at once (plus the visitor's own browser language), the rest behind "More languages".
 const LANGS = [
-  { name: "English", label: "English" }, { name: "Spanish", label: "Español" }, { name: "French", label: "Français" },
-  { name: "German", label: "Deutsch" }, { name: "Arabic", label: "العربية" }, { name: "Hindi", label: "हिंदी" },
+  { name: "English", label: "English", code: "en" }, { name: "Spanish", label: "Español", code: "es" },
+  { name: "French", label: "Français", code: "fr" }, { name: "German", label: "Deutsch", code: "de" },
+  { name: "Arabic", label: "العربية", code: "ar" }, { name: "Hindi", label: "हिंदी", code: "hi" },
+  { name: "Portuguese", label: "Português", code: "pt" }, { name: "Italian", label: "Italiano", code: "it" },
+  { name: "Dutch", label: "Nederlands", code: "nl" }, { name: "Russian", label: "Русский", code: "ru" },
+  { name: "Turkish", label: "Türkçe", code: "tr" }, { name: "Polish", label: "Polski", code: "pl" },
+  { name: "Japanese", label: "日本語", code: "ja" }, { name: "Chinese", label: "中文", code: "zh" },
+  { name: "Korean", label: "한국어", code: "ko" }, { name: "Indonesian", label: "Bahasa Indonesia", code: "id" },
+  { name: "Vietnamese", label: "Tiếng Việt", code: "vi" }, { name: "Thai", label: "ไทย", code: "th" },
+  { name: "Urdu", label: "اردو", code: "ur" }, { name: "Bengali", label: "বাংলা", code: "bn" },
+  { name: "Marathi", label: "मराठी", code: "mr" }, { name: "Gujarati", label: "ગુજરાતી", code: "gu" },
+  { name: "Tamil", label: "தமிழ்", code: "ta" }, { name: "Telugu", label: "తెలుగు", code: "te" },
+  { name: "Kannada", label: "ಕನ್ನಡ", code: "kn" }, { name: "Malayalam", label: "മലയാളം", code: "ml" },
+  { name: "Punjabi", label: "ਪੰਜਾਬੀ", code: "pa" },
 ];
+const QUICK = 6;
+function langOrder() {
+  // Put the visitor's own browser language among the first buttons.
+  const mine = typeof navigator === "undefined" ? "" : (navigator.language || "").slice(0, 2).toLowerCase();
+  const i = LANGS.findIndex(l => l.code === mine);
+  if (i < QUICK) return LANGS;
+  return [LANGS[0], LANGS[i], ...LANGS.slice(1).filter((_, k) => k + 1 !== i)];
+}
 
 const CALL_ERRORS: Record<string, string> = {
   mic: "I need microphone access to talk. Allow the mic in your browser and try again, or just type below.",
@@ -55,6 +82,7 @@ export default function AskSarvesh() {
 
   const [open, setOpen] = useState(false);
   const [teaser, setTeaser] = useState(false);
+  const [allLangs, setAllLangs] = useState(false);
   const [introPlaying, setIntroPlaying] = useState(false);
   const teaserRef = useRef(false);
   teaserRef.current = teaser;
@@ -70,6 +98,9 @@ export default function AskSarvesh() {
 
   useEffect(() => {
     const i = new Image(); i.onload = () => setPhoto(true); i.src = "/me.jpg";
+    // Fetch the voice-call code once the page is idle, well before the 3 s auto-greet.
+    const t = setTimeout(() => { loadLive().catch(() => {}); }, 1200);
+    return () => clearTimeout(t);
   }, []);
   useEffect(() => { boxRef.current?.scrollTo({ top: boxRef.current.scrollHeight, behavior: "smooth" }); }, [msgs, busy]);
 
@@ -145,7 +176,9 @@ export default function AskSarvesh() {
     const intro = context
       ? `(The visitor already chatted with you by text:\n${context}\nNow they started a voice call${lang ? ` and chose ${lang}; speak ${lang}` : ""}. Greet them warmly in one short sentence (by name if you know it, otherwise ask their good name), then continue from where the chat left off.)`
       : `(A visitor ${auto ? "is browsing my portfolio and you just joined by voice" : "opened a voice call from the website"}${lang ? ` and already chose ${lang}: speak ${lang} from now on, and skip the language question in the OPENING` : ""}. Start with the OPENING: just the first line, then listen.)`;
-    const c = new LiveCall({
+    const go = (L: LiveMod["LiveCall"]) => {
+    if (callRef.current) return;
+    const c = new L({
       onState: (s, detail) => {
         setCall(s);
         if (s === "error" && auto) { callRef.current = null; setCall(null); setOpen(false); setTeaser(true); return; }
@@ -169,6 +202,12 @@ export default function AskSarvesh() {
     callRef.current = c;
     setCall("connecting");
     c.start(intro);
+    };
+    if (liveMod) go(liveMod.LiveCall);
+    else {
+      setCall("connecting");
+      loadLive().then(m => go(m.LiveCall)).catch(() => { setCall(null); if (auto) { setOpen(false); setTeaser(true); } });
+    }
   }
   const startRef = useRef(startCall);
   startRef.current = startCall;
@@ -240,12 +279,14 @@ export default function AskSarvesh() {
             <i>{photo ? <img src="/me.jpg" alt="" /> : "SG"}<span className="online" aria-hidden="true" /></i>
             <div>
               <b>Hello 👋 I&apos;m Sarvesh&apos;s AI.</b>
-              <span>Which language are you comfortable in? I&apos;ll give you a quick intro and tour of this portfolio, by voice.</span>
+              <span>Pick your language. I&apos;ll give you a quick intro and tour of this portfolio, by voice.</span>
             </div>
           </div>
-          <div className="langs">
-            {LANGS.map(l => <button key={l.name} onClick={() => startCall(l.name)}>{l.label}</button>)}
+          <div className={`langs${allLangs ? " all" : ""}`}>
+            {(() => { const list = langOrder(); return (allLangs ? list : list.slice(0, QUICK)).map(l => <button key={l.name} lang={l.code} onClick={() => startCall(l.name)}>{l.label}</button>); })()}
+            {!allLangs && <button className="more" onClick={() => setAllLangs(true)}>+ {LANGS.length - QUICK} more</button>}
           </div>
+          <p className="any">Don&apos;t see yours? Pick any and just speak your language on the call.</p>
           <button className="type" onClick={() => { setTeaser(false); setOpen(true); }}>I&apos;d rather type</button>
         </div>
       )}
