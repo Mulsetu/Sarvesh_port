@@ -1,0 +1,31 @@
+import Hero from "@/components/Hero";
+import Journey from "@/components/Journey";
+import Offers from "@/components/Offers";
+import CaseStudies from "@/components/CaseStudies";
+import WorkGrid from "@/components/WorkGrid";
+import AskSarvesh from "@/components/AskSarvesh";
+import Motion from "@/components/Motion";
+import { Nav, Trust, Packages, Testimonials, Contact } from "@/components/Sections";
+
+// The story in one scroll: who I am (avatar intro) → my journey → my work → how to work with me → contact.
+// AI Sarvesh floats in the bottom-right corner on every screen.
+export default function Page() {
+  return (
+    <>
+      <Nav />
+      <main>
+        <Hero />
+        <Trust />
+        <Journey />
+        <Offers />
+        <CaseStudies />
+        <WorkGrid />
+        <Packages />
+        <Testimonials />
+        <Contact />
+      </main>
+      <AskSarvesh />
+      <Motion />
+    </>
+  );
+}

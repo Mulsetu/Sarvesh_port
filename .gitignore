@@ -1,0 +1,14 @@
+node_modules/
+.next/
+out/
+.env
+.env.local
+*.tsbuildinfo
+next-env.d.ts
+leads.jsonl
+leads/
+leads.jsonl
+.DS_Store
+*.textClipping
+/gemini_generated_video_*.mp4
+scripts/_*.mjs

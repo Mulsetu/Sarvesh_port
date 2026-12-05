@@ -1,0 +1,55 @@
+/* VOICE  a founder-led studio talking to founders abroad: plain, confident, proof first
+   IDEA   follow-the-sun handover: your evening brief becomes my morning ship; two live clocks carry it
+   PICTURE the intro video card of Sarvesh beside a live "your time / Pune time" strip; case studies as sticky browser frames
+   COLOUR Mulsetu (matches sarvesh.mulsetu.com): paper #f3f1ea ground, card #fbfaf5, ink #16181d,
+          green #3e6700 → pine #1d6848 → teal #19686c brand gradient for the one action,
+          deep forest gradient for full-width fields, lime #c6ef86 as the accent on dark
+   TYPE   Sora 700/800 for headings, DM Sans for text
+   LAYOUT title across the top, video + clocks below; forest case-study band; work grid; AI chat band; packages; ink contact band */
+:root{
+  color-scheme:light; /* white by default, whatever the device setting; the nav toggle switches to dark */
+  --bg:light-dark(#ffffff,#0d1512);
+  --tint:light-dark(#f7faf5,#111a16);
+  --ink:light-dark(#16181d,#eef1e8);
+  --soft:light-dark(#5c635b,#a7b0a5);
+  --line:light-dark(#e6ebe3,#ffffff1c);
+  --mist:light-dark(#eef5ea,#14201b);
+  --card:light-dark(#ffffff,#121c18);
+  --green:#3e6700;
+  --pine:#1d6848;
+  --teal:#19686c;
+  --lime:#c6ef86;
+  --accent:light-dark(#3e6700,#c6ef86);
+  --brand:linear-gradient(100deg,#3e6700 0%,#1d6848 58%,#19686c 100%);
+  --deep:linear-gradient(155deg,#23501a 0%,#163e30 52%,#0e3a40 100%);
+  --on-deep:#ffffff;
+  --on-deep-soft:#d6e6d3;
+  --display:"Sora",system-ui,sans-serif;
+  --text:"DM Sans",system-ui,sans-serif;
+}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:76px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 var(--text);overflow-x:clip;-webkit-font-smoothing:antialiased}
+h1,h2,h3,h4{font-family:var(--display);font-weight:700;letter-spacing:-.025em;line-height:1.06;margin:0;text-wrap:balance}
+h2{font-size:clamp(32px,4.4vw,52px)}
+h3{font-size:clamp(22px,2.2vw,28px);line-height:1.15}
+p{margin:0 0 14px}
+a{color:inherit}
+img{max-width:100%;display:block}
+.band{padding-block:clamp(56px,8vw,112px);padding-inline:max(5vw,16px,env(safe-area-inset-left,0px))}
+.wrap{max-width:1240px;margin:0 auto}
+.lede{font-size:clamp(17px,1.5vw,20px);color:var(--soft);max-width:60ch}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:48px;padding:12px 22px;border-radius:999px;font:600 16px var(--text);text-decoration:none;border:0;cursor:pointer;transition:transform .15s ease,background .15s ease}
+.btn:hover{transform:translateY(-1px)}
+.btn.primary{background:var(--brand);color:#fff;box-shadow:0 10px 24px #1d684833}
+.btn.primary:hover{filter:brightness(1.08)}
+.btn.ghost{background:transparent;color:var(--ink);box-shadow:inset 0 0 0 2px var(--ink)}
+.btn.light{background:#fbfaf5;color:var(--green)}
+:focus-visible{outline:3px solid var(--teal);outline-offset:3px;border-radius:6px}
+.contact :focus-visible,.cases :focus-visible{outline-color:var(--lime)}
+.reveal{opacity:1;transform:none;transition:opacity .6s ease,transform .6s ease}
+.js .reveal.pending{opacity:0;transform:translateY(18px)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+@media (prefers-reduced-motion:reduce){.js [data-reveal]{opacity:1!important;transform:none!important}}

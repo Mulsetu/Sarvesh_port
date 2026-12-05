@@ -1,0 +1,295 @@
+// ─────────────────────────────────────────────────────────────
+//  EVERYTHING ON THE SITE COMES FROM THIS FILE.
+//  The "Ask AI Sarvesh" assistant also answers ONLY from this file.
+//  Edit here, redeploy, done.
+// ─────────────────────────────────────────────────────────────
+
+export const person = {
+  name: "Sarvesh Gadkari",
+  role: "CTO at Growwmatics, founder of Mulsetu, and AI product engineer",
+  city: "Pune, India",
+  timezone: "Asia/Kolkata",
+  company: "Mulsetu Agrotech Pvt. Ltd.",
+  headline: "Websites, apps, AI calling agents and WhatsApp automation that bring businesses more customers.",
+  pitch: "I build websites, mobile apps, AI calling agents, WhatsApp automation and custom software that help businesses get more customers and cut manual work.",
+  promise: "You don't need a big agency or a big budget. You need a tech partner who owns the result.",
+  sub:
+    "I'm CTO at Growwmatics, where we build AI that brings businesses customers from Google and WhatsApp. Before that, I ran the entire tech for TLB Enterprises, a 37-year-old US company, and took TrackMyStartup to 500+ startups in 30 countries.",
+  email: "founder@mulsetu.com",
+  phone: "+91 84858 60323",
+  whatsapp: "https://wa.me/918485860323",
+  linkedin: "https://www.linkedin.com/in/sarvesh-gadkari-071483259/",
+  card: "https://sarvesh.mulsetu.com/",
+  // Put your Cal.com / Calendly link here. Until then "Book a call" opens WhatsApp.
+  booking: "https://calendar.app.google/gvSuxrbimGe2HPtC7",
+};
+
+// Your recorded intro. Put the file at public/intro/intro.mp4 (and a poster image at public/intro/poster.jpg).
+export const intro = {
+  video: "/intro/intro.mp4",
+  poster: "/intro/poster.jpg",
+  captions: "/intro/captions.vtt",
+  length: "10 sec",
+  // What your avatar says in the hero (also shown as captions). Keep each line short.
+  script: [
+    "Hi, I'm Sarvesh. I build and run the tech for startups.",
+    "Today I'm CTO at Growwmatics, building AI that grows local businesses.",
+    "Before that, I ran the entire tech for TLB Enterprises, a 37-year-old US company, and as CTO took TrackMyStartup to 500+ startups in 30 countries.",
+    "With my company Mulsetu, we become your own tech team: your CTO, developers and designers.",
+    "I'm in Pune, India. When you log off, my day starts, so you wake up to progress.",
+    "Scroll down to see my journey and my work, or ask my AI twin in the corner. Let's build it.",
+  ],
+};
+
+// The three numbers in the hero (they count up on load)
+export const proof = [
+  { value: 500, suffix: "+", label: "startups on platforms I built", icon: "chart" },
+  { value: 30, suffix: "+", label: "countries using my work", icon: "website" },
+  { value: 20, suffix: "+", label: "products shipped", icon: "rocket" },
+];
+
+// Companies shown in the "Trusted by" grid: logo (in public/clients/), name, where, and what I did for them.
+// No logo yet? Leave it out and a monogram shows instead.
+export const clients: { name: string; logo?: string; url?: string; where: string; what: string; now?: boolean }[] = [
+  { name: "Growwmatics", logo: "/clients/growwmatics.png", url: "https://growwmatics.com/", where: "India", what: "CTO", now: true },
+  { name: "TLB Enterprises", logo: "/clients/tlb.png", url: "https://www.tlbisbig.world/", where: "USA", what: "Ran their entire tech · 37-year-old company" },
+  { name: "TrackMyStartup", logo: "/clients/trackmystartup.svg", url: "https://www.trackmystartup.com/", where: "30+ countries", what: "CTO and founding member" },
+  { name: "Desun Technology", logo: "/clients/desun-technology.png", url: "https://www.desuntechnology.in/", where: "India", what: "Tech partner", now: true },
+  { name: "Desun Academy", logo: "/clients/desun-technology.png", where: "India", what: "Developer and trainer", now: true },
+  { name: "Turne", logo: "/clients/turne.png", url: "https://www.turne.in/", where: "India", what: "Tech partner", now: true },
+  { name: "Matsya Sathi", logo: "/clients/matsyasathi.png", url: "https://matsyasathi.ai/", where: "India", what: "App and website" },
+  { name: "Judge My Lawyer", logo: "/clients/judgemylawyer.svg", url: "https://www.judgemylawyer.com/", where: "India", what: "Legal analytics platform" },
+  { name: "Startup Nation India", url: "https://www.linkedin.com/company/startup-nation-india/", where: "India", what: "Program platform" },
+];
+
+export type Shot = { file: string; url: string; label: string };
+export type CaseStudy = {
+  id: string; client: string; where: string; role: string; title: string;
+  problem: string; built: string[]; results: { value: string; label: string }[];
+  stack: string[]; shots: Shot[]; narration: string;
+};
+
+export const caseStudies: CaseStudy[] = [
+  {
+    id: "growwmatics",
+    client: "Growwmatics",
+    where: "India",
+    role: "CTO",
+    title: "AI that grows local businesses on Google",
+    problem:
+      "Gyms, clinics, salons and restaurants lose customers because their Google profile goes stale and new leads wait hours for a reply.",
+    built: [
+      "Automated Google Business Profile posts and AI replies to reviews",
+      "A WhatsApp agent that qualifies leads and passes them to the CRM",
+      "The web platform and the mobile apps, run end to end by me",
+    ],
+    results: [
+      { value: "24/7", label: "lead replies on WhatsApp" },
+      { value: "3", label: "platforms: web, iOS and Android" },
+    ],
+    stack: ["AI agents", "WhatsApp API", "Google Business Profile API", "React", "Mobile"],
+    shots: [{ file: "/work/growwmatics.jpg", url: "https://growwmatics.com/", label: "growwmatics.com" }],
+    narration:
+      "Growwmatics. As CTO I built AI that keeps a local business's Google profile active, replies to reviews, and answers new leads on WhatsApp around the clock.",
+  },
+  {
+    id: "trackmystartup",
+    client: "TrackMyStartup",
+    where: "Used in 30+ countries",
+    role: "CTO and founding member",
+    title: "From zero to 500+ startups in one platform",
+    problem:
+      "Startups, investors and advisors were tracking compliance, investments and meetings across spreadsheets and scattered tools.",
+    built: [
+      "A multi-role SaaS for startups, investors, advisors and mentors, in React, TypeScript and Supabase",
+      "Payments with Razorpay and PayPal, scheduling with Google Calendar and Meet",
+      "CI/CD on Vercel with zero-downtime releases, live in under 3 months",
+    ],
+    results: [
+      { value: "500+", label: "startups" },
+      { value: "100+", label: "investors" },
+      { value: "30+", label: "countries" },
+      { value: "<3 mo", label: "zero to production" },
+    ],
+    stack: ["React", "TypeScript", "Vite", "Supabase", "PostgreSQL", "Razorpay", "PayPal", "Vercel"],
+    shots: [{ file: "/work/trackmystartup.jpg", url: "https://trackmystartup.com/", label: "trackmystartup.com" }],
+    narration:
+      "TrackMyStartup. I was CTO and built the whole platform from zero to production in under three months. Today it serves more than five hundred startups, a hundred investors and fifty advisors across thirty countries.",
+  },
+  {
+    id: "tlb",
+    client: "TLB Enterprises",
+    where: "USA · 37 years in business",
+    role: "IT Engineering Head",
+    title: "Ran the entire tech of a 37-year-old US company",
+    problem:
+      "A 37-year-old US holding group with divisions across advisory, investment, real estate and education needed its websites, investor platform and internal operations built and run.",
+    built: [
+      "The group website, plus a capital introduction platform for green companies (WSGCI)",
+      "A site for the Arkansas Youth Aviation Initiative and one for TLBPS Infratech in India",
+      "Internal AI agents and a work-order system the team uses day to day",
+    ],
+    results: [
+      { value: "4", label: "live websites" },
+      { value: "2", label: "internal systems" },
+      { value: "37 yr", label: "company, end-to-end tech" },
+    ],
+    stack: ["Next.js", "React", "AI agents", "Vercel"],
+    shots: [
+      { file: "/work/wsgci.jpg", url: "https://investor-tlb.vercel.app/", label: "WSGCI investor platform" },
+      { file: "/work/tlbisbig.jpg", url: "https://www.tlbisbig.world/", label: "tlbisbig.world" },
+      { file: "/work/aviation.jpg", url: "https://aviation-site-gray.vercel.app/", label: "Arkansas Youth Aviation" },
+    ],
+    narration:
+      "TLB Enterprises, a thirty-seven-year-old group based in the United States. I ran their entire tech: the group website, an investor platform, an aviation education site, a real estate site, and the AI agents and work-order system they ran on.",
+  },
+
+];
+
+// shot: a screenshot in public/work/projects/ (npm run shots).
+// cover: for projects without a public site, a drawn preview: "dashboard" | "chat" | "voice" | "chart" | "website".
+export type Work = { name: string; shot?: string; cover?: "dashboard" | "chat" | "voice" | "chart" | "website"; url?: string; what: string; tags: ("AI" | "SaaS" | "Website" | "App" | "Research")[]; note?: string };
+
+export const work: Work[] = [
+  { name: "TagX by Mulsetu", shot: "/work/projects/tagx.jpg", url: "https://tagx.mulsetu.com/", what: "QR asset management for factories, campuses, hospitals and warehouses: maintenance tickets, audits, white-label workspaces.", tags: ["SaaS"], note: "Mulsetu product" },
+  { name: "AI Interviewer", cover: "chat", url: "https://www.mulsetu.com/products#ai-interviewer", what: "Upload a resume and job description and the AI runs the interview. Offered as SaaS, API or SDK.", tags: ["AI", "SaaS"], note: "Mulsetu product" },
+  { name: "GBP booster AI Agent", cover: "dashboard", url: "https://www.mulsetu.com/products#gbp-booster-ai-agent", what: "An AI agent that writes and optimises Google Business Profile listings so local search turns into customers.", tags: ["AI", "SaaS"], note: "Mulsetu product" },
+  { name: "Educational ERP", cover: "dashboard", url: "https://www.mulsetu.com/products#educational-erp", what: "A full ERP for online, offline, hybrid and marketplace-style institutes: admissions, academics, billing and delivery.", tags: ["SaaS"], note: "Mulsetu product" },
+  { name: "Dairy OS", cover: "dashboard", url: "https://www.mulsetu.com/products#dairy-os", what: "Digitises a whole dairy operation: collection, processing, distribution and reporting in one system.", tags: ["SaaS"], note: "Mulsetu product, in development" },
+  { name: "Judge My Lawyer", shot: "/work/projects/judgemylawyer.jpg", url: "https://www.judgemylawyer.com/", what: "Legal analytics platform to find and compare lawyers using verified performance data, plus judges, courts and research articles.", tags: ["SaaS", "Website"], note: "Built by Mulsetu" },
+  { name: "Startup Nation India", cover: "dashboard", url: "https://www.linkedin.com/company/startup-nation-india/", what: "Program platform covering startup registration, pitch submissions, shortlisting and mentors.", tags: ["SaaS"], note: "Built by Mulsetu" },
+  { name: "Academy OS", cover: "dashboard", what: "Runs a whole training institute, from student onboarding to payments.", tags: ["SaaS"], note: "For Desun Academy, in build" },
+  { name: "Voice call agent", cover: "voice", what: "An AI voice agent that handles a training academy's calls.", tags: ["AI"], note: "For Desun Academy, in build" },
+  { name: "Matsya Sathi", shot: "/work/projects/matsyasathi.jpg", url: "https://matsyasathi.ai/", what: "Aquaculture app and website for fish farmers: learning, shop, fish-doctor consults, market links.", tags: ["App", "Website"], note: "With Desun Technology" },
+  { name: "AI outreach and lead engine", cover: "chart", what: "Scraped and scored 1.4M+ records and ran CRM campaigns end to end. Manual CRM work down 70%.", tags: ["AI"], note: "LASU Edutech" },
+  { name: "Precision agriculture AI", cover: "chart", what: "IoT soil sensors and an ML engine that recommend crops and manage pests in real time.", tags: ["AI", "Research"], note: "Patent filed, No. 202521047034" },
+  { name: "Market price intelligence", cover: "chart", what: "ML that predicts daily commodity prices for farmers and traders.", tags: ["AI", "Research"] },
+  { name: "Turne", shot: "/work/projects/turne.jpg", url: "https://www.turne.in/", what: "Live online events and brand giveaways, preparing to launch.", tags: ["App"], note: "Tech partner" },
+  { name: "V.S. Arora", cover: "website", what: "Website for an intellectual property and corporate law firm.", tags: ["Website"], note: "With Desun Technology" },
+  { name: "Hearing 360 Degree", shot: "/work/projects/hearing360.jpg", url: "https://hearingaidskolkata.com/", what: "Hearing clinic website with online appointment booking.", tags: ["Website"], note: "With Desun Technology" },
+  { name: "Trustnet Consultancy", shot: "/work/projects/trustnet.jpg", url: "https://trustnetconsultancy.com/", what: "IT infrastructure and security company site.", tags: ["Website"], note: "With Desun Technology" },
+  { name: "Maya Enterprise", shot: "/work/projects/maya.jpg", url: "https://maya-enterprise-jqqd.vercel.app/", what: "Industrial electronics repair firm serving clients like BPCL, IOCL and Honeywell.", tags: ["Website"], note: "With Desun Technology" },
+  { name: "ANSPL", shot: "/work/projects/anspl.jpg", url: "https://anspl-beryl.vercel.app/", what: "Industrial automation engineering firm with its own panel factory.", tags: ["Website"], note: "With Desun Technology" },
+  { name: "TLBPS Infratech", shot: "/work/projects/tlbps.jpg", url: "https://www.tlbps.com/", what: "Real estate and infrastructure site with an investor data room.", tags: ["Website"], note: "For TLB Enterprises" },
+];
+
+// No prices on the site on purpose: "price" holds how the work is billed and how long it takes.
+export const packages = [
+  { name: "Tech partner", icon: "gear", price: "Monthly plan · cancel anytime", for: "Non-technical founders",
+    points: ["Your CTO and developers on a monthly plan", "Features shipped weekly, with a demo", "Hosting, payments, security and fixes handled", "You own 100% of the code"], featured: true },
+  { name: "MVP to launch", icon: "rocket", price: "Fixed price · about 4 weeks", for: "New products",
+    points: ["Web app in Next.js with Supabase or Node.js", "iOS and Android apps", "Login, payments, admin panel", "Launch-ready in about 4 weeks"] },
+  { name: "AI agents", icon: "ai-agents", price: "Fixed price · live in 2–3 weeks", for: "Teams with manual work",
+    points: ["Voice and WhatsApp agents", "AI interviewers and lead qualification", "Data pipelines that replace manual CRM work"] },
+  { name: "Website", icon: "website", price: "Fixed price · live in 1–2 weeks", for: "Companies that need enquiries",
+    points: ["Designed, built and hosted", "Enquiry forms, WhatsApp and booking", "Ongoing support available"] },
+];
+
+export const process = [
+  { step: "Talk", text: "A 20-minute call about what you want to build and by when." },
+  { step: "Plan", text: "A written scope, timeline and fixed price." },
+  { step: "Ship", text: "Weekly demos until launch, then support or a monthly plan." },
+];
+
+// Add real quotes only (name, role, company). The section stays hidden while this is empty.
+export const testimonials: { quote: string; name: string; role: string }[] = [];
+
+// Your journey, oldest first. Shown as the animated timeline and used by AI Sarvesh.
+// No graduation year on purpose: education shows without dates.
+export type Step = { when: string; role: string; org: string; story: string; icon: string; now?: boolean };
+export const timeline: Step[] = [
+  { when: "Education", role: "B.Tech, Information Technology", org: "Pimpri Chinchwad College of Engineering (PCCOE), Pune",
+    icon: "education",
+    story: "Where it started. President of ITSA and Secretary of IEEE PCCOE ITSOC, and my first real products." },
+  { when: "Mar to Aug 2023", role: "Software intern", org: "Frevolt",
+    icon: "laptop",
+    story: "My first job in a real team: shipping production code, reviews and deadlines." },
+  { when: "Jul 2024 to now", role: "Founder and CEO", org: "Mulsetu Agrotech Pvt. Ltd.",
+    icon: "rocket",
+    story: "Started as an agritech platform for the agri ecosystem: a bidding marketplace where farmers and traders buy and sell produce directly. Today Mulsetu also builds tech: we work as the in-house tech team for clients, and build our own products like AI Interviewer, GBP booster AI Agent, Educational ERP, TagX and Dairy OS." },
+  { when: "Jul to Oct 2025", role: "AI and product engineer intern", org: "LASU Edutech",
+    icon: "brain",
+    story: "Built an AI outreach and lead engine that scored 1.4M+ records and cut manual CRM work by 70%." },
+  { when: "From Aug 2025", role: "CTO and founding member", org: "TrackMyStartup",
+    icon: "chart",
+    story: "Took the platform from zero to production in under 3 months, and it reached 500+ startups and 100+ investors in 30+ countries." },
+  { when: "From May 2026", role: "IT Engineering Head", org: "TLB Enterprises (USA)",
+    icon: "office",
+    story: "Ran the entire tech for this 37-year-old US company: 4 websites, an investor platform, AI agents and a work-order system." },
+  { when: "Now", role: "CTO", org: "Growwmatics",
+    icon: "sparkles",
+    story: "AI that keeps local businesses active on Google and answers their leads on WhatsApp, 24/7.", now: true },
+  { when: "Now", role: "Tech partner and trainer", org: "Turne, Desun Technology and Desun Academy",
+    icon: "bulb",
+    story: "Building with partners, and teaching system design to developers.", now: true },
+];
+
+export const honours = [
+  "Outstanding Award, IEEE Pune Section",
+  "Student of the Year, IT Department, PCCOE",
+  "President, ITSA, PCCOE",
+  "Secretary, IEEE PCCOE ITSOC",
+];
+
+export const workshop = { title: "High Level Design workshop at Desun Academy", url: "https://www.youtube.com/live/sAk8cX_bNIY" };
+
+// "What I can build for you": each one starts from the business problem, then what you get.
+export const offers = [
+  { icon: "🌐", name: "Website development", problem: "Your website looks old or brings no enquiries.", fix: "A fast, modern site with enquiry forms, WhatsApp and booking built in." },
+  { icon: "🤖", name: "AI agents", problem: "Your team repeats the same tasks every day.", fix: "AI agents that research, follow up, write and report for you, 24/7." },
+  { icon: "📞", name: "Voice agents", problem: "You miss calls, or nobody answers after hours.", fix: "An AI voice agent that answers calls, books appointments and qualifies leads." },
+  { icon: "💬", name: "WhatsApp automation", problem: "Leads wait hours for a reply and go cold.", fix: "Instant replies, lead qualification, reminders and handoff to your CRM." },
+  { icon: "⚡", name: "AI workflows", problem: "Data gets copied between tools by hand.", fix: "Automations that connect your tools and move work along by themselves." },
+  { icon: "🧩", name: "Custom software and ERP", problem: "Spreadsheets can't run your business anymore.", fix: "Software built around your process: dashboards, portals and ERP." },
+  { icon: "📱", name: "Mobile apps", problem: "Your customers or team need an app.", fix: "iOS and Android apps, with the admin panel and backend behind them." },
+  { icon: "🚀", name: "SaaS and MVP development", problem: "You have an idea and need it live, fast.", fix: "From idea to a launched product in weeks, with login, payments and admin." },
+];
+
+export const skills = [
+  "React", "Next.js", "TypeScript", "Node.js", "Supabase", "PostgreSQL", "Python", "Django", "Flask",
+  "OpenAI and Claude APIs", "AI agents", "Voice agents", "Data pipelines", "Razorpay", "PayPal", "Vercel", "CI/CD",
+];
+
+// Text the AI assistant uses as its only source of truth.
+export function knowledge(): string {
+  const cs = caseStudies.map(c =>
+    `## ${c.client} (${c.where}) — role: ${c.role}\n${c.title}\nProblem: ${c.problem}\nBuilt: ${c.built.join("; ")}\nResults: ${c.results.map(r => `${r.value} ${r.label}`).join(", ")}\nStack: ${c.stack.join(", ")}\nLinks: ${c.shots.map(s => s.url).join(", ")}`).join("\n\n");
+  const w = work.map(x => `- ${x.name}${x.note ? ` (${x.note})` : ""}: ${x.what}${x.url ? ` ${x.url}` : ""}`).join("\n");
+  const p = packages.map(x => `- ${x.name}, ${x.price}: ${x.points.join("; ")}`).join("\n");
+  return `# ${person.name}
+${person.role}. Based in ${person.city} (IST, UTC+5:30). Contracts through ${person.company}.
+${person.sub}
+
+# Case studies
+${cs}
+
+# Other work
+${w}
+
+# Packages (no prices are published; every project gets a fixed quote after a free 20-minute call. If asked about cost, say it depends on scope and invite them to book a call or message on WhatsApp)
+${p}
+
+# Other ways to work with Sarvesh
+- Hire Sarvesh: open to senior roles (CTO, fractional CTO, Head of Engineering, senior AI / full-stack engineer), remote or on-site.
+- Hire developers: one dedicated developer or a small team from Mulsetu that works as the client's in-house tech team, managed by Sarvesh.
+- Tech and AI consulting: tech and AI strategy, architecture and code reviews, choosing a stack, rescuing struggling products, fractional CTO advice.
+
+# How a project runs
+${process.map(x => `${x.step}: ${x.text}`).join("\n")}
+
+# Timeline
+${timeline.map(t => `${t.when}: ${t.role}, ${t.org}. ${t.story}`).join("\n")}
+
+# Services (what I can build)
+${offers.map(o => `- ${o.name}: ${o.problem} ${o.fix}`).join("\n")}
+
+# Skills
+${skills.join(", ")}
+
+# Honours
+${honours.join("; ")}
+Teaching: ${workshop.title} (${workshop.url})
+
+# Contact
+Email ${person.email}, WhatsApp/phone ${person.phone}, LinkedIn ${person.linkedin}${person.booking ? `, book a call: ${person.booking}` : ""}`;
+}
