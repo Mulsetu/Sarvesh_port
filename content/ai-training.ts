@@ -48,6 +48,8 @@ export const faqs: { q: string; a: string }[] = [
     a: "Yes, happy to sign an NDA before you share details." },
   { q: "Can I hire developers from your team?",
     a: "Yes. You can hire one dedicated developer or a small team that works as your in-house tech team, managed by me." },
+  { q: "I want to use tech / AI in my business but don't know where to start. / Is the first call free?",
+    a: "Yes, the first consultation with Sarvesh is free (20 minutes). Tell him how your business works today, and he'll show you what to automate, what to build and what it would change, with no obligation." },
   { q: "Do you do consulting?",
     a: "Yes: tech and AI strategy, architecture and code reviews, choosing the right stack, rescuing struggling products, and fractional CTO advice." },
   { q: "Are you open to a job / full-time role?",

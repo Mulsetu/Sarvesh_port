@@ -122,8 +122,8 @@ export function Contact() {
       <section className="band contact" id="contact">
         <div className="wrap">
           <h2 data-reveal>Tell me what you want to build.</h2>
-          <p className="lede" style={{ marginTop: 16 }}>Share your idea and your deadline. You'll get a plan, a timeline and a fixed price.</p>
-          <a className="btn primary" style={{ marginTop: 10 }} href={bookHref} target="_blank" rel="noopener">{person.booking ? "Book a 20-minute call" : "Message me on WhatsApp"}</a>
+          <p className="lede" style={{ marginTop: 16 }}>Share your idea and your deadline. You'll get a plan, a timeline and a fixed price. Not sure yet what you need? The first consultation is free.</p>
+          <a className="btn primary" style={{ marginTop: 10 }} href={bookHref} target="_blank" rel="noopener">{person.booking ? "Book a free consultation" : "Message me on WhatsApp"}</a>
           <div className="cgrid">
             <div className="ci"><span>WhatsApp or call</span><a href={person.whatsapp} target="_blank" rel="noopener">{person.phone}</a></div>
             <div className="ci"><span>Email</span><a href={`mailto:${person.email}`}>{person.email}</a></div>

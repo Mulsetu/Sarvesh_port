@@ -107,7 +107,7 @@ export default function Resume() {
               <li><a href={person.whatsapp} target="_blank" rel="noopener">{person.phone}</a></li>
               <li><a href={person.linkedin} target="_blank" rel="noopener">LinkedIn</a></li>
               {person.site && <li><a href={person.site} target="_blank" rel="noopener">{host(person.site)}</a></li>}
-              {person.booking && <li><a href={person.booking} target="_blank" rel="noopener">Book a 20-min call</a></li>}
+              {person.booking && <li><a href={person.booking} target="_blank" rel="noopener">Free first consultation</a></li>}
             </ul>
 
             <h2>Education</h2>
@@ -241,10 +241,10 @@ export default function Resume() {
         <div className="r-cta">
           <div>
             <h3>Tell me what you want to build.</h3>
-            <p>One short call, then a written plan and a fixed quote.</p>
+            <p>The first consultation is free: one short call, then a written plan and a fixed quote.</p>
           </div>
           <div className="r-cta-links">
-            {person.booking && <a className="r-btn" href={person.booking} target="_blank" rel="noopener">Book a 20-minute call</a>}
+            {person.booking && <a className="r-btn" href={person.booking} target="_blank" rel="noopener">Book a free consultation</a>}
             <a href={`mailto:${person.email}`}>{person.email}</a>
             <a href={person.whatsapp} target="_blank" rel="noopener">WhatsApp {person.phone}</a>
           </div>

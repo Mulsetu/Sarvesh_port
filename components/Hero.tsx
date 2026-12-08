@@ -159,7 +159,7 @@ export default function Hero() {
           <p className="lede who" style={{ ["--d" as string]: ".35s" }}>{person.sub}</p>
           <p className="promise" style={{ ["--d" as string]: ".4s" }}>{person.promise}</p>
           <div className="ctas" style={{ ["--d" as string]: ".45s" }}>
-            <a className="btn primary" href={bookHref} target="_blank" rel="noopener">Book a 20-minute call</a>
+            <a className="btn primary" href={bookHref} target="_blank" rel="noopener">Book a free consultation</a>
             <a className="btn ghost" href="#journey">See my journey ↓</a>
           </div>
           <dl className="proof" style={{ ["--d" as string]: ".55s" }}>

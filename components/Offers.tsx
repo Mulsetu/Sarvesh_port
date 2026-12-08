@@ -22,9 +22,9 @@ export default function Offers() {
           ))}
         </ul>
         <div className="connect" data-reveal>
-          <p><b>Not sure which one you need?</b> Tell me the problem, and I&apos;ll tell you what to build.</p>
+          <p><span className="free-tag">Free first consultation</span><b>Planning to bring tech into your business, but not sure how it can help?</b> Tell me how you work today. On a free first call I&apos;ll show you what to automate, what to build, and what it will change for you.</p>
           <div className="ctas">
-            <a className="btn primary" href={bookHref} target="_blank" rel="noopener">Let&apos;s connect</a>
+            <a className="btn primary" href={bookHref} target="_blank" rel="noopener">Book a free consultation</a>
             <a className="btn ghost" href="#ask" data-open-ai>Ask AI Sarvesh</a>
           </div>
         </div>

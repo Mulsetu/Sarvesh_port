@@ -188,7 +188,7 @@ export const packages = [
 ];
 
 export const process = [
-  { step: "Talk", text: "A 20-minute call about what you want to build and by when." },
+  { step: "Talk", text: "A free first consultation (20 minutes): your problem, what to build and by when." },
   { step: "Plan", text: "A written scope, timeline and fixed price." },
   { step: "Ship", text: "Weekly demos until launch, then support or a monthly plan." },
 ];
@@ -282,7 +282,7 @@ ${cs}
 # Other work
 ${w}
 
-# Packages (no prices are published; every project gets a fixed quote after a free 20-minute call. If asked about cost, say it depends on scope and invite them to book a call or message on WhatsApp)
+# Packages (no prices are published; the first consultation is free (20 minutes), and every project gets a fixed quote after it. If asked about cost, say it depends on scope and invite them to book a call or message on WhatsApp)
 ${p}
 
 # Other ways to work with Sarvesh

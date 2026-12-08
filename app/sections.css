@@ -637,3 +637,6 @@ body{transition:background-color .3s,color .3s}
 .step .projects span{font-size:12.5px;font-weight:500;padding:3px 10px;border-radius:999px;background:var(--tint,#eef5ec);color:var(--accent);border:1px solid #1d684822}
 [data-theme=dark] .step .projects span{background:#c6ef8612;border-color:#c6ef8626}
 .lead-card .slot{font-weight:600;color:var(--accent)}
+.connect p{max-width:62ch}
+.connect .free-tag{display:inline-block;margin:0 0 10px;padding:4px 12px;border-radius:999px;background:#c6ef86;color:#173d23;font:700 12px/1.4 var(--text);letter-spacing:.06em;text-transform:uppercase}
+.connect p b{display:block;margin-bottom:4px}

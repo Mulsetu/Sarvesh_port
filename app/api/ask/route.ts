@@ -6,7 +6,6 @@ import { salesPrompt, extractLead, updateLead, cleanMessages, sessionId, type Ms
 
 export const dynamic = "force-dynamic";
 
-const SYSTEM = salesPrompt("chat");
 // Free-tier models get busy at times, so try a few in order.
 const MODELS = [process.env.GEMINI_MODEL || "gemini-2.5-flash", "gemini-flash-lite-latest", "gemini-2.5-flash-lite"];
 
@@ -43,7 +42,7 @@ export async function POST(req: Request) {
   while (messages.length && messages[0].role !== "user") messages.shift();
   const known = cleanLead(body.lead || {});
 
-  const system = `${SYSTEM}\n\nLEAD SO FAR (already collected, don't ask again): ${JSON.stringify(known)}`;
+  const system = `${salesPrompt("chat")}\n\nLEAD SO FAR (already collected, don't ask again): ${JSON.stringify(known)}`;
   const extracting = extractLead(key, messages, known);
   let reply = "";
   for (const m of MODELS) {
