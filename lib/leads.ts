@@ -10,10 +10,11 @@ export type Lead = {
   type: "project" | "consulting" | "team" | "job" | "";
   name: string; email: string; phone: string; company: string; country: string;
   need: string; budget: string; timeline: string;
+  meeting: string; // the call slot the visitor asked for, e.g. "Tue 15 Dec 2026, 3 pm Dubai time" (Sarvesh confirms by email)
 };
 type Line = { role: string; content: string };
 
-const FIELDS = ["name", "email", "phone", "company", "country", "need", "budget", "timeline"] as const;
+const FIELDS = ["name", "email", "phone", "company", "country", "need", "budget", "timeline", "meeting"] as const;
 const TYPES = ["project", "consulting", "team", "job"];
 
 export function cleanLead(x: Partial<Lead> & Record<string, unknown>): Lead {
@@ -27,7 +28,7 @@ export function cleanLead(x: Partial<Lead> & Record<string, unknown>): Lead {
   return {
     type: (TYPES.includes(t) ? t : "") as Lead["type"],
     name: s(x.name, 120), email, phone: phone.replace(/\D/g, "").length >= 7 ? phone : "", company: s(x.company, 120),
-    country: s(x.country, 60), need, budget: s(x.budget, 80), timeline: s(x.timeline, 80),
+    country: s(x.country, 60), need, budget: s(x.budget, 80), timeline: s(x.timeline, 80), meeting: s(x.meeting, 120),
   };
 }
 
@@ -65,7 +66,17 @@ async function toSupabase(row: Record<string, unknown>) {
     const r = await fetch(`${url.replace(/\/$/, "")}/rest/v1/portfolio_leads?on_conflict=session_id`, {
       method: "POST", headers, body: JSON.stringify(row), signal: AbortSignal.timeout(8000),
     });
-    if (!r.ok) console.warn("supabase lead", r.status, (await r.text().catch(() => "")).slice(0, 300));
+    if (!r.ok) {
+      const err = await r.text().catch(() => "");
+      // Table created before the "meeting" column existed: save the slot in notes instead, so no lead is lost.
+      if (/meeting/.test(err) && "meeting" in row) {
+        const { meeting, ...rest } = row;
+        if (meeting) rest.notes = `Call requested: ${meeting}`;
+        console.warn("supabase lead: add the meeting column (see supabase/leads.sql); saved the slot in notes for now");
+        return toSupabase(rest);
+      }
+      console.warn("supabase lead", r.status, err.slice(0, 300));
+    }
   } catch (e) { console.warn("supabase lead failed", e); }
 }
 
@@ -87,6 +98,7 @@ async function toWebhook(lead: Lead, chat: { role: string; text: string }[], sou
     `Name: ${lead.name}`, lead.email && `Email: ${lead.email}`, lead.phone && `Phone: ${lead.phone}`,
     lead.company && `Company: ${lead.company}`, lead.country && `Country: ${lead.country}`,
     `Need: ${lead.need || "-"}`, lead.budget && `Budget: ${lead.budget}`, lead.timeline && `Timeline: ${lead.timeline}`,
+    lead.meeting && `📅 Call requested: ${lead.meeting} (confirm and email the invite)`,
   ].filter(Boolean).join("\n");
   const transcript = chat.map(c => `${c.role === "visitor" ? "Visitor" : "AI"}: ${c.text}`).join("\n").slice(-6000);
   const payload = url.includes("discord.com") ? { content: text.slice(0, 1900) }

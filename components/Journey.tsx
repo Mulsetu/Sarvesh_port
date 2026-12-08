@@ -18,6 +18,7 @@ export default function Journey() {
                 <h3>{t.role}</h3>
                 <p className="org">{t.org}</p>
                 <p className="story">{t.story}</p>
+                {t.projects && <p className="projects">{t.projects.map(x => <span key={x}>{x}</span>)}</p>}
               </div>
             </li>
           ))}

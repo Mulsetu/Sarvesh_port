@@ -7,7 +7,8 @@
     "build": "next build",
     "start": "next start",
     "shots": "node scripts/shots.mjs",
-    "voice": "node scripts/make-voice.mjs"
+    "voice": "node scripts/make-voice.mjs",
+    "resume": "node scripts/resume-pdf.mjs"
   },
   "dependencies": {
     "@google/genai": "^3.7.0",

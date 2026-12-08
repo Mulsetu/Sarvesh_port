@@ -43,7 +43,7 @@ export function Trust() {
                       ? <span className="logo"><img src={c.logo} alt="" loading="lazy" /></span>
                       : <span className="mono" aria-hidden="true">{initials(c.name)}</span>}
                     <div>
-                      <b>{c.name}{c.now && <em>Now</em>}</b>
+                      <b>{c.name}</b>
                       <span>{c.what} · {c.where}</span>
                     </div>
                     {c.url && <span className="go" aria-hidden="true">↗</span>}

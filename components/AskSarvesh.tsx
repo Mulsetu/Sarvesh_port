@@ -8,7 +8,7 @@ type LiveMod = typeof import("@/lib/live");
 let liveMod: LiveMod | null = null;
 const loadLive = () => import("@/lib/live").then(m => (liveMod = m));
 
-type Lead = { type: string; name: string; email: string; phone: string; company: string; country: string; need: string; budget: string; timeline: string };
+type Lead = { type: string; name: string; email: string; phone: string; company: string; country: string; need: string; budget: string; timeline: string; meeting?: string };
 type Msg = { role: "user" | "assistant"; content: string; book?: boolean; error?: boolean; chips?: string[]; lead?: Lead; voice?: boolean };
 
 const GREETING: Msg = {
@@ -23,7 +23,7 @@ const SUGGESTIONS = [
 ];
 // A WhatsApp message with the lead's details filled in, so nothing gets lost.
 const waText = (l: Lead) => `${person.whatsapp}?text=${encodeURIComponent(
-  `Hi Sarvesh, I just spoke with AI Sarvesh.\nName: ${l.name}\n${l.company ? `Company: ${l.company}\n` : ""}${l.type === "job" ? "Role" : "Need"}: ${l.need}${l.budget ? `\nBudget: ${l.budget}` : ""}${l.timeline ? `\nTimeline: ${l.timeline}` : ""}`)}`;
+  `Hi Sarvesh, I just spoke with AI Sarvesh.\nName: ${l.name}\n${l.company ? `Company: ${l.company}\n` : ""}${l.type === "job" ? "Role" : "Need"}: ${l.need}${l.budget ? `\nBudget: ${l.budget}` : ""}${l.timeline ? `\nTimeline: ${l.timeline}` : ""}${l.meeting ? `\nCall requested: ${l.meeting}` : ""}`)}`;
 
 // One id per conversation (chat and voice together), so the lead row is updated instead of duplicated.
 function chatId() {
@@ -105,7 +105,12 @@ export default function AskSarvesh() {
   useEffect(() => { boxRef.current?.scrollTo({ top: boxRef.current.scrollHeight, behavior: "smooth" }); }, [msgs, busy]);
 
   function applyLead(data: { lead?: Lead; complete?: boolean; notified?: boolean }) {
-    if (data.lead) leadRef.current = data.lead;
+    if (data.lead) {
+      leadRef.current = data.lead;
+      // Keep the confirmation card up to date (e.g. the call slot arrives after the email).
+      const l = data.lead;
+      setMsgs(ms => ms.some(x => x.lead) ? ms.map(x => x.lead ? { ...x, lead: l } : x) : ms);
+    }
     const justDone = !!data.complete && !notifiedRef.current;
     if (data.notified) notifiedRef.current = true;
     return justDone ? data.lead : undefined;
@@ -337,7 +342,8 @@ export default function AskSarvesh() {
               {m.content}
               {m.lead && (
                 <div className="lead-card">
-                  <b>✓ Sarvesh will connect with you shortly</b>
+                  <b>{m.lead.meeting ? "✓ Call requested" : "✓ Sarvesh will connect with you shortly"}</b>
+                  {m.lead.meeting && <span className="slot">📅 {m.lead.meeting}<br />Sarvesh will confirm and email you{m.lead.email ? ` at ${m.lead.email}` : ""}.</span>}
                   <span>{m.lead.need}</span>
                   <a className="btn primary book" href={waText(m.lead)} target="_blank" rel="noopener">Also send on WhatsApp</a>
                 </div>

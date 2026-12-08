@@ -20,6 +20,8 @@ export const person = {
   whatsapp: "https://wa.me/918485860323",
   linkedin: "https://www.linkedin.com/in/sarvesh-gadkari-071483259/",
   card: "https://sarvesh.mulsetu.com/",
+  // The live portfolio address (shown as a link in the résumé PDF). Leave empty until the site is live.
+  site: "",
   // Put your Cal.com / Calendly link here. Until then "Book a call" opens WhatsApp.
   booking: "https://calendar.app.google/gvSuxrbimGe2HPtC7",
 };
@@ -29,7 +31,7 @@ export const intro = {
   video: "/intro/intro.mp4",
   poster: "/intro/poster.jpg",
   captions: "/intro/captions.vtt",
-  length: "10 sec",
+  length: "8 sec",
   // What your avatar says in the hero (also shown as captions). Keep each line short.
   script: [
     "Hi, I'm Sarvesh. I build and run the tech for startups.",
@@ -50,13 +52,13 @@ export const proof = [
 
 // Companies shown in the "Trusted by" grid: logo (in public/clients/), name, where, and what I did for them.
 // No logo yet? Leave it out and a monogram shows instead.
-export const clients: { name: string; logo?: string; url?: string; where: string; what: string; now?: boolean }[] = [
-  { name: "Growwmatics", logo: "/clients/growwmatics.png", url: "https://growwmatics.com/", where: "India", what: "CTO", now: true },
+export const clients: { name: string; logo?: string; url?: string; where: string; what: string }[] = [
+  { name: "Growwmatics", logo: "/clients/growwmatics.png", url: "https://growwmatics.com/", where: "India", what: "CTO" },
   { name: "TLB Enterprises", logo: "/clients/tlb.png", url: "https://www.tlbisbig.world/", where: "USA", what: "Ran their entire tech · 37-year-old company" },
   { name: "TrackMyStartup", logo: "/clients/trackmystartup.svg", url: "https://www.trackmystartup.com/", where: "30+ countries", what: "CTO and founding member" },
-  { name: "Desun Technology", logo: "/clients/desun-technology.png", url: "https://www.desuntechnology.in/", where: "India", what: "Tech partner", now: true },
-  { name: "Desun Academy", logo: "/clients/desun-technology.png", where: "India", what: "Developer and trainer", now: true },
-  { name: "Turne", logo: "/clients/turne.png", url: "https://www.turne.in/", where: "India", what: "Tech partner", now: true },
+  { name: "Desun Technology", logo: "/clients/desun-technology.png", url: "https://www.desuntechnology.in/", where: "India", what: "Tech partner" },
+  { name: "Desun Academy", logo: "/clients/desun-technology.png", where: "India", what: "Developer and trainer" },
+  { name: "Turne", logo: "/clients/turne.png", url: "https://www.turne.in/", where: "India", what: "Tech partner" },
   { name: "Matsya Sathi", logo: "/clients/matsyasathi.png", url: "https://matsyasathi.ai/", where: "India", what: "App and website" },
   { name: "Judge My Lawyer", logo: "/clients/judgemylawyer.svg", url: "https://www.judgemylawyer.com/", where: "India", what: "Legal analytics platform" },
   { name: "Startup Nation India", url: "https://www.linkedin.com/company/startup-nation-india/", where: "India", what: "Program platform" },
@@ -196,7 +198,7 @@ export const testimonials: { quote: string; name: string; role: string }[] = [];
 
 // Your journey, oldest first. Shown as the animated timeline and used by AI Sarvesh.
 // No graduation year on purpose: education shows without dates.
-export type Step = { when: string; role: string; org: string; story: string; icon: string; now?: boolean };
+export type Step = { when: string; role: string; org: string; story: string; icon: string; now?: boolean; projects?: string[] };
 export const timeline: Step[] = [
   { when: "Education", role: "B.Tech, Information Technology", org: "Pimpri Chinchwad College of Engineering (PCCOE), Pune",
     icon: "education",
@@ -206,22 +208,28 @@ export const timeline: Step[] = [
     story: "My first job in a real team: shipping production code, reviews and deadlines." },
   { when: "Jul 2024 to now", role: "Founder and CEO", org: "Mulsetu Agrotech Pvt. Ltd.",
     icon: "rocket",
-    story: "Started as an agritech platform for the agri ecosystem: a bidding marketplace where farmers and traders buy and sell produce directly. Today Mulsetu also builds tech: we work as the in-house tech team for clients, and build our own products like AI Interviewer, GBP booster AI Agent, Educational ERP, TagX and Dairy OS." },
+    story: "Started as an agritech platform for the agri ecosystem: a bidding marketplace where farmers and traders buy and sell produce directly. Today Mulsetu also builds tech: we work as the in-house tech team for clients, and build our own products like AI Interviewer, GBP booster AI Agent, Educational ERP, TagX and Dairy OS.",
+    projects: ["Agritech bidding marketplace", "TagX", "AI Interviewer", "GBP booster AI Agent", "Educational ERP", "Dairy OS", "Judge My Lawyer", "Startup Nation India", "Precision agriculture AI (patent filed)"] },
   { when: "Jul to Oct 2025", role: "AI and product engineer intern", org: "LASU Edutech",
     icon: "brain",
-    story: "Built an AI outreach and lead engine that scored 1.4M+ records and cut manual CRM work by 70%." },
-  { when: "From Aug 2025", role: "CTO and founding member", org: "TrackMyStartup",
+    story: "Built an AI outreach and lead engine that scored 1.4M+ records and cut manual CRM work by 70%.",
+    projects: ["AI outreach and lead engine", "CRM campaigns"] },
+  { when: "Aug 2025 to Sep 2026", role: "CTO and founding member", org: "TrackMyStartup",
     icon: "chart",
-    story: "Took the platform from zero to production in under 3 months, and it reached 500+ startups and 100+ investors in 30+ countries." },
+    story: "Took the platform from zero to production in under 3 months, and it reached 500+ startups and 100+ investors in 30+ countries.",
+    projects: ["TrackMyStartup platform (web)", "Investor and advisor dashboards", "Payments and scheduling"] },
   { when: "From May 2026", role: "IT Engineering Head", org: "TLB Enterprises (USA)",
     icon: "office",
-    story: "Ran the entire tech for this 37-year-old US company: 4 websites, an investor platform, AI agents and a work-order system." },
-  { when: "Now", role: "CTO", org: "Growwmatics",
-    icon: "sparkles",
-    story: "AI that keeps local businesses active on Google and answers their leads on WhatsApp, 24/7.", now: true },
-  { when: "Now", role: "Tech partner and trainer", org: "Turne, Desun Technology and Desun Academy",
+    story: "Ran the entire tech for this 37-year-old US company: 4 websites, an investor platform, AI agents and a work-order system.",
+    projects: ["tlbisbig.world", "WSGCI investor platform", "Arkansas Youth Aviation", "TLBPS Infratech", "Internal AI agents", "Work-order system"] },
+  { when: "From May 2026", role: "Tech partner and trainer", org: "Turne, Desun Technology and Desun Academy",
     icon: "bulb",
-    story: "Building with partners, and teaching system design to developers.", now: true },
+    story: "Building with partners, and teaching system design to developers.",
+    projects: ["Matsya Sathi", "Hearing 360 Degree", "Trustnet Consultancy", "Maya Enterprise", "ANSPL", "V.S. Arora", "Turne app", "Academy OS", "AI voice call agent", "System design workshop"] },
+  { when: "From Jul 2026", role: "CTO", org: "Growwmatics",
+    icon: "sparkles",
+    story: "AI that keeps local businesses active on Google and answers their leads on WhatsApp, 24/7.", now: true,
+    projects: ["Growwmatics web platform", "iOS and Android apps", "Google Business Profile AI", "WhatsApp lead agent"] },
 ];
 
 export const honours = [
@@ -230,6 +238,14 @@ export const honours = [
   "President, ITSA, PCCOE",
   "Secretary, IEEE PCCOE ITSOC",
 ];
+
+// "In action": photos and videos of your work (events, workshops, product demos, team, client sites).
+// Put the files in public/gallery/ and add one line each. The section stays hidden while this is empty.
+//   Photo: { type: "photo", src: "/gallery/workshop.jpg", caption: "System design workshop at Desun Academy" }
+//   Video file: { type: "video", src: "/gallery/demo.mp4", poster: "/gallery/demo.jpg", caption: "TagX demo" }
+//   YouTube or any link: { type: "video", url: "https://youtu.be/...", poster: "/gallery/talk.jpg", caption: "My talk" }
+export type GalleryItem = { type: "photo" | "video"; caption: string; src?: string; poster?: string; url?: string };
+export const gallery: GalleryItem[] = [];
 
 export const workshop = { title: "High Level Design workshop at Desun Academy", url: "https://www.youtube.com/live/sAk8cX_bNIY" };
 
