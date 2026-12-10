@@ -74,7 +74,7 @@ export default function WorkGrid() {
                 <div className="tbody">
                   <h4>{w.name}{w.url && <span className="arr" aria-hidden="true">↗</span>}</h4>
                   <p>{w.what}</p>
-                  <div className="foot"><span>{w.note || ""}</span>{w.url && <b>View live</b>}</div>
+                  <div className="foot"><span>{w.note || ""}</span>{w.url && <b>{w.cta || "View live"}</b>}</div>
                 </div>
               </>
             );

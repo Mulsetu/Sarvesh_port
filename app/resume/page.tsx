@@ -27,6 +27,7 @@ const ROLE_LINE: Record<string, string> = {
 const WORK_LINE: Record<string, string> = {
   "TagX by Mulsetu": "QR asset management SaaS",
   "AI Interviewer": "AI that runs job interviews",
+  "AI Front Desk for Diagnostic Labs": "Voice AI receptionist for labs (demo video)",
   "GBP booster AI Agent": "AI that grows Google Business listings",
   "Educational ERP": "ERP for training institutes",
   "Dairy OS": "Dairy operations platform",
@@ -174,7 +175,7 @@ export default function Resume() {
       <section className="r-sheet">
         <h2 className="r-big">More I&apos;ve built</h2>
         <div className="r-gallery">
-          {work.filter(w => w.shot).map(w => (
+          {work.filter(w => w.shot).slice(0, 9).map(w => (
             <Link key={w.name} href={w.url} className="r-tile">
               <img src={w.shot} alt="" />
               <b>{w.name}{w.url && <em> ↗</em>}</b>
@@ -184,7 +185,7 @@ export default function Resume() {
         </div>
         <h3 className="r-group">Also built</h3>
         <ul className="r-plain r-also">
-          {work.filter(w => !w.shot).map(w => (
+          {[...work.filter(w => w.shot).slice(9), ...work.filter(w => !w.shot)].map(w => (
             <li key={w.name}>
               <Link href={w.url} className="r-name">{w.name}{w.url && " ↗"}</Link>
               <span>{WORK_LINE[w.name] ?? w.what}</span>

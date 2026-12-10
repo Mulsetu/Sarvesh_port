@@ -150,11 +150,12 @@ export const caseStudies: CaseStudy[] = [
 
 // shot: a screenshot in public/work/projects/ (npm run shots).
 // cover: for projects without a public site, a drawn preview: "dashboard" | "chat" | "voice" | "chart" | "website".
-export type Work = { name: string; shot?: string; cover?: "dashboard" | "chat" | "voice" | "chart" | "website"; url?: string; what: string; tags: ("AI" | "SaaS" | "Website" | "App" | "Research")[]; note?: string };
+export type Work = { name: string; shot?: string; cover?: "dashboard" | "chat" | "voice" | "chart" | "website"; url?: string; what: string; tags: ("AI" | "SaaS" | "Website" | "App" | "Research")[]; note?: string; cta?: string };
 
 export const work: Work[] = [
   { name: "TagX by Mulsetu", shot: "/work/projects/tagx.jpg", url: "https://tagx.mulsetu.com/", what: "QR asset management for factories, campuses, hospitals and warehouses: maintenance tickets, audits, white-label workspaces.", tags: ["SaaS"], note: "Mulsetu product" },
   { name: "AI Interviewer", cover: "chat", url: "https://www.mulsetu.com/products#ai-interviewer", what: "Upload a resume and job description and the AI runs the interview. Offered as SaaS, API or SDK.", tags: ["AI", "SaaS"], note: "Mulsetu product" },
+  { name: "AI Front Desk for Diagnostic Labs", shot: "/work/projects/lab-frontdesk.jpg", url: "https://drive.google.com/file/d/1oQiU_dFIQ67vxTFVcXCcIxmys-qg1W0y/view?usp=sharing", what: "A voice AI receptionist that answers a lab's calls in Hindi, English and Hinglish, books tests, reads handwritten prescriptions sent on WhatsApp and calls patients for reminders. With a role-based lab portal.", tags: ["AI"], note: "Demo with sample data", cta: "Watch demo" },
   { name: "GBP booster AI Agent", cover: "dashboard", url: "https://www.mulsetu.com/products#gbp-booster-ai-agent", what: "An AI agent that writes and optimises Google Business Profile listings so local search turns into customers.", tags: ["AI", "SaaS"], note: "Mulsetu product" },
   { name: "Educational ERP", cover: "dashboard", url: "https://www.mulsetu.com/products#educational-erp", what: "A full ERP for online, offline, hybrid and marketplace-style institutes: admissions, academics, billing and delivery.", tags: ["SaaS"], note: "Mulsetu product" },
   { name: "Dairy OS", cover: "dashboard", url: "https://www.mulsetu.com/products#dairy-os", what: "Digitises a whole dairy operation: collection, processing, distribution and reporting in one system.", tags: ["SaaS"], note: "Mulsetu product, in development" },
