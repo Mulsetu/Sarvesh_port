@@ -264,9 +264,16 @@ export const updates: Update[] = [
     date: "2026-11-17",
     tag: "Startup journey",
     title: "Growwmatics AI at Bengaluru Tech Summit 2026",
-    text: "Our own stall at Bengaluru Tech Summit 2026, 17 to 19 November at BIEC, Bengaluru (Hall 4, stall H4A279). Three days of live demos of Growwmatics AI, your own AI marketing team that runs a business's Google Business Profile 24x7 for more calls, reviews and walk-ins. Visitors scanned a QR code and got a free live Google Business Profile check on the spot, and we met founders, business owners and investors from across India.",
-    photos: ["/updates/bts-2026-1.jpg", "/updates/bts-2026-2.jpg", "/updates/bts-2026-3.jpg", "/updates/bts-2026-4.jpg", "/updates/bts-2026-5.jpg", "/updates/bts-2026-6.jpg", "/updates/bts-2026-7.jpg"],
+    text: "Our own stall at Bengaluru Tech Summit 2026, 17 to 19 November at BIEC, Bengaluru. Three days of live demos of Growwmatics AI, your own AI marketing team that runs a business's Google Business Profile 24x7 for more calls, reviews and walk-ins. Visitors scanned a QR code and got a free live Google Business Profile check on the spot, and we met founders, business owners and investors from across India.",
+    photos: ["/updates/bts-2026-3.jpg", "/updates/bts-2026-1.jpg", "/updates/bts-2026-2.jpg", "/updates/bts-2026-4.jpg", "/updates/bts-2026-5.jpg", "/updates/bts-2026-6.jpg", "/updates/bts-2026-7.jpg"],
     instagram: ["https://www.instagram.com/reel/DfrrQBixEJs/", "https://www.instagram.com/reel/Df0EFcUT-WR/"],
+  },
+  {
+    date: "2026-10-15",
+    tag: "Startup journey",
+    title: "Presenting Growwmatics at Global Maratha Business Expo 2026",
+    text: "I presented Growwmatics at Global Maratha Business Expo 2026 in Pune (15 to 18 October), showing business owners how AI can bring them more calls, reviews and walk-ins from Google.",
+    photos: ["/updates/gmbe-2026-1.jpg", "/updates/gmbe-2026-2.jpg", "/updates/gmbe-2026-3.jpg", "/updates/gmbe-2026-4.jpg", "/updates/gmbe-2026-5.jpg", "/updates/gmbe-2026-6.jpg"],
   },
   {
     date: "2026-10-31",
