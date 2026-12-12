@@ -5,12 +5,14 @@ import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { updates, type Update } from "@/content/profile";
 
-const sorted = [...updates].sort((a, b) => b.date.localeCompare(a.date));
+// newest first; updates without a date go last
+const sorted = [...updates].sort((a, b) => (b.date ?? "").localeCompare(a.date ?? ""));
 const tags = ["All", ...Array.from(new Set(sorted.map(u => u.tag)))];
-const PAGE = 7;
+const PAGE = 12;
 const SLIDE_MS = 5000;
 
-function when(date: string) {
+function when(date?: string) {
+  if (!date) return "";
   const [y, m, d] = date.split("-").map(Number);
   const month = new Date(y, (m || 1) - 1, d || 1).toLocaleString("en-GB", { month: "short" });
   return d ? `${d} ${month} ${y}` : `${month} ${y}`;
@@ -53,13 +55,14 @@ export default function Updates({ limit, page }: { limit?: number; page?: boolea
 
         <div className={`u-grid${list.length === 2 ? " u-two" : ""}`}>
           {list.slice(0, shown).map((u, k) => (
-            <button key={u.date + u.title} className={`u-card${featured && k === 0 ? " u-feat" : ""}${solo ? " u-solo" : ""}${k === count - 1 ? tail : ""}`} onClick={() => setOpen(k)}>
+            <button key={u.title} className={`u-card${featured && k === 0 ? " u-feat" : ""}${solo ? " u-solo" : ""}${k === count - 1 ? tail : ""}${u.tag === "Awards" ? " u-award" : ""}`} onClick={() => setOpen(k)}>
               {u.photos?.[0]
                 ? <span className="u-img"><img src={u.photos[0]} alt="" loading="lazy" />{badge(u) && <em>{badge(u)}</em>}{u.video && <i aria-hidden="true">▶</i>}</span>
                 : <span className="u-img u-none" aria-hidden="true">{u.video ? <i>▶</i> : "✦"}</span>}
               {(featured || solo) && k === 0 && <span className="u-latest">Latest</span>}
+              {u.tag === "Awards" && !(featured && k === 0) && <span className="u-latest u-ribbon">🏆 Award</span>}
               <span className="u-body-c">
-                <span className="u-meta"><b>{u.tag}</b> · {when(u.date)}</span>
+                <span className="u-meta"><b>{u.tag}</b>{u.date && <> · {when(u.date)}</>}</span>
                 <span className="u-title">{u.title}</span>
                 <span className="u-text">{u.text}</span>
                 <span className="u-go">Open the story →</span>
@@ -194,7 +197,7 @@ function Slider({ list, at, go, close }: { list: Update[]; at: number; go: (n: n
           </div>
         )}
         <div className="u-bar-row">
-          <p className="u-where"><b>{u.tag}</b><span>{when(u.date)}</span></p>
+          <p className="u-where"><b className={u.tag === "Awards" ? "gold" : ""}>{u.tag === "Awards" ? "🏆 Award" : u.tag}</b><span>{when(u.date)}</span></p>
           <div className="u-ctrls">
             {n > 1 && <span className="u-num">{String(i + 1).padStart(2, "0")} <i>/ {String(n).padStart(2, "0")}</i></span>}
             {n > 1 && <button onClick={() => setPlaying(p => !p)} aria-label={playing ? "Pause slideshow" : "Play slideshow"}>{playing ? <Icon d="M7 5h3v14H7zM14 5h3v14h-3z" fill /> : <Icon d="M8 5v14l11-7z" fill />}</button>}

@@ -248,9 +248,9 @@ export const honours = [
 //     photos: ["/updates/ieee-1.jpg", "/updates/ieee-2.jpg"], link: { label: "LinkedIn post", url: "https://..." } },
 // video: a YouTube or Google Drive link, shown as "Watch video".
 // instagram: an Instagram post or reel link (or a list of them); each is embedded as a slide at the end, with a button.
-export const updateTags = ["Startup journey", "Events and talks", "Mentoring", "Products", "Team"] as const;
+export const updateTags = ["Startup journey", "Events and talks", "Awards", "Mentoring", "Products", "Team"] as const;
 export type Update = {
-  date: string; // "2026-12-05" (or "2026-12" if you don't know the day)
+  date?: string; // "2026-12-05" (or "2026-12" if you don't know the day); leave out to show no date (listed last)
   tag: (typeof updateTags)[number];
   title: string;
   text: string;
@@ -298,6 +298,18 @@ export const updates: Update[] = [
     text: "When you are growing, it's not only about you; it's about how many people you take with you. Thank you, Dr. Saeel Momin, for always giving us responsibility and taking us along on the Track My Startup journey, and to the whole team for making it fun, with continuous learning and experience sharing every day. The team we built is truly unbeatable.",
     photos: ["/updates/tms-team-2025-1.jpg", "/updates/tms-team-2025-2.jpg", "/updates/tms-team-2025-3.jpg"],
     link: { label: "LinkedIn post", url: "https://www.linkedin.com/posts/sarvesh-gadkari-071483259_startup-founders-activity-7383140698994417664-hOhg" },
+  },
+  {
+    tag: "Awards",
+    title: "Student of the Year, IT Department",
+    text: "Named Student of the Year (Best Outgoing Student) by the Department of Information Technology at Pimpri Chinchwad College of Engineering (PCCOE), Pune.",
+    photos: ["/updates/award-student-of-year.jpg"],
+  },
+  {
+    tag: "Awards",
+    title: "Innovation Excellence Award",
+    text: "Received the Innovation Excellence Award from the Department of Information Technology at PCCOE, Pune, shared with Pooja.",
+    photos: ["/updates/award-innovation-excellence.jpg"],
   },
   {
     date: "2026-10-31",
@@ -365,7 +377,7 @@ ${offers.map(o => `- ${o.name}: ${o.problem} ${o.fix}`).join("\n")}
 ${skills.join(", ")}
 
 # Honours
-${honours.join("; ")}${updates.length ? `\n\n# Recent updates (events, talks, mentoring, startup journey)\n${[...updates].sort((x, y) => y.date.localeCompare(x.date)).map(u => `- ${u.date} [${u.tag}] ${u.title}: ${u.text}`).join("\n")}` : ""}
+${honours.join("; ")}${updates.length ? `\n\n# Recent updates (events, talks, mentoring, startup journey)\n${[...updates].sort((x, y) => (y.date ?? "").localeCompare(x.date ?? "")).map(u => `- ${u.date ? u.date + " " : ""}[${u.tag}] ${u.title}: ${u.text}`).join("\n")}` : ""}
 Teaching: ${workshop.title} (${workshop.url})
 
 # Contact
