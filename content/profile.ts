@@ -276,6 +276,13 @@ export const updates: Update[] = [
     photos: ["/updates/gmbe-2026-1.jpg", "/updates/gmbe-2026-2.jpg", "/updates/gmbe-2026-3.jpg", "/updates/gmbe-2026-4.jpg", "/updates/gmbe-2026-5.jpg", "/updates/gmbe-2026-6.jpg"],
   },
   {
+    date: "2026-08-25",
+    tag: "Events and talks",
+    title: "Guest speaker at PCCOE Pune, IT Department",
+    text: "Thank you to the Department of Information Technology at Pimpri Chinchwad College of Engineering (PCCOE), Pune, for inviting me as a guest speaker for their students. In an interactive session on Incubation Opportunities for Students and Faculties: Early Stage Entrepreneurs, I walked students through the startup life cycle: spotting an idea, defining the real problem, validating it with users, building an MVP, learning from early users, and then incubation and traction. A startup is not a straight line; it is a journey of learning and adapting.",
+    photos: ["/updates/pccoe-2026-1.jpg", "/updates/pccoe-2026-2.jpg", "/updates/pccoe-2026-3.jpg", "/updates/pccoe-2026-4.jpg", "/updates/pccoe-2026-5.jpg"],
+  },
+  {
     date: "2026-07-25",
     tag: "Events and talks",
     title: "High Level Design workshop with Desun Academy",
@@ -283,6 +290,14 @@ export const updates: Update[] = [
     photos: ["/updates/desun-hld-2026-1.jpg", "/updates/desun-hld-2026-2.jpg"],
     video: "https://www.youtube.com/live/sAk8cX_bNIY",
     link: { label: "LinkedIn post", url: "https://www.linkedin.com/posts/desun-academy_systemdesign-softwareengineering-techworkshop-activity-7485641472231329792-pYkJ" },
+  },
+  {
+    date: "2025-10-12",
+    tag: "Team",
+    title: "The Track My Startup team",
+    text: "When you are growing, it's not only about you; it's about how many people you take with you. Thank you, Dr. Saeel Momin, for always giving us responsibility and taking us along on the Track My Startup journey, and to the whole team for making it fun, with continuous learning and experience sharing every day. The team we built is truly unbeatable.",
+    photos: ["/updates/tms-team-2025-1.jpg", "/updates/tms-team-2025-2.jpg", "/updates/tms-team-2025-3.jpg"],
+    link: { label: "LinkedIn post", url: "https://www.linkedin.com/posts/sarvesh-gadkari-071483259_startup-founders-activity-7383140698994417664-hOhg" },
   },
   {
     date: "2026-10-31",

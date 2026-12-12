@@ -2,6 +2,7 @@
 // "Updates": the journey in photos (events, talks, startup milestones, mentoring), newest first.
 // Hidden until content/profile.ts has updates. Tap a card to open the full-screen slider.
 import { useEffect, useRef, useState } from "react";
+import Link from "next/link";
 import { updates, type Update } from "@/content/profile";
 
 const sorted = [...updates].sort((a, b) => b.date.localeCompare(a.date));
@@ -15,29 +16,34 @@ function when(date: string) {
   return d ? `${d} ${month} ${y}` : `${month} ${y}`;
 }
 
-export default function Updates() {
+// Home page: <Updates limit={2} /> shows the latest few with a "See all" link.
+// The /updates page: <Updates page /> shows everything, with filters.
+export default function Updates({ limit, page }: { limit?: number; page?: boolean }) {
   const [tag, setTag] = useState("All");
-  const [shown, setShown] = useState(PAGE);
+  const [shown, setShown] = useState(limit ?? PAGE);
   const [open, setOpen] = useState<number | null>(null);
+  // arriving from the home page keeps its scroll position: start this page at the top
+  useEffect(() => { if (page && !location.hash) window.scrollTo(0, 0); }, [page]);
 
   if (!sorted.length) return null;
-  const list = sorted.filter(u => tag === "All" || u.tag === tag);
+  const list = sorted.filter(u => tag === "All" || u.tag === tag).slice(0, limit);
   const featured = tag === "All" && list.length >= 2;
   const solo = list.length === 1;
   // keep the last row full on desktop (3 columns; the featured card takes 4 cells, so count % 3 still works)
   const count = Math.min(list.length, shown);
-  const tail = count > 2 ? (count % 3 === 1 ? " u-solo" : count % 3 === 2 && !featured ? " u-span2" : "") : "";
+  const tail = count > 2 ? (count % 3 === 1 ? " u-solo" : count % 3 === 2 ? " u-span2" : "") : "";
 
   return (
-    <section className="band updates" id="updates">
+    <section className={`band updates${page ? " u-page" : ""}`} id="updates">
       <div className="wrap">
         <div className="sec-head" data-reveal>
+          {page && <Link className="u-back" href="/">← Back to home</Link>}
           <span className="kicker">Updates</span>
-          <h2>The journey, in photos</h2>
+          {page ? <h1>The journey, in photos</h1> : <h2>The journey, in photos</h2>}
           <p className="lede">Events, talks, mentoring and the startup journey, as it happens.</p>
         </div>
 
-        {tags.length > 2 && (
+        {!limit && tags.length > 2 && (
           <div className="u-tabs" role="tablist">
             {tags.map(t => (
               <button key={t} role="tab" aria-selected={tag === t} className={tag === t ? "on" : ""} onClick={() => { setTag(t); setShown(PAGE); }}>{t}</button>
@@ -61,7 +67,10 @@ export default function Updates() {
             </button>
           ))}
         </div>
-        {list.length > shown && <button className="btn ghost u-more" onClick={() => setShown(s => s + PAGE)}>Show more</button>}
+        {!limit && list.length > shown && <button className="btn ghost u-more" onClick={() => setShown(s => s + PAGE)}>Show more</button>}
+        {limit && sorted.length > limit && (
+          <Link className="btn primary u-more" href="/updates">See all {sorted.length} updates →</Link>
+        )}
       </div>
 
       {open !== null && list[open] && (

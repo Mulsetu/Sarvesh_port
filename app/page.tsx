@@ -18,7 +18,7 @@ export default function Page() {
         <Hero />
         <Trust />
         <Journey />
-        <Updates />
+        <Updates limit={2} />
         <Offers />
         <CaseStudies />
         <WorkGrid />

@@ -1,19 +1,21 @@
+import Link from "next/link";
 import ThemeToggle from "./ThemeToggle";
 import { person, clients, packages, process, testimonials, updates } from "@/content/profile";
 
 const bookHref = person.booking || person.whatsapp;
 
-export function Nav() {
+// base="/" on other pages, so the section links go back to the home page.
+export function Nav({ base = "" }: { base?: string }) {
   return (
     <header className="nav">
       <div className="wrap">
-        <a className="brand" href="#top"><i>SG</i>{person.name}</a>
+        <a className="brand" href={base || "#top"}><i>SG</i>{person.name}</a>
         <ul>
-          <li className="hide-sm"><a href="#journey">Journey</a></li>
-          {updates.length > 0 && <li className="hide-sm"><a href="#updates">Updates</a></li>}
-          <li className="hide-sm"><a href="#work">Work</a></li>
-          <li className="hide-sm"><a href="#services">Services</a></li>
-          <li className="hide-sm"><a href="#contact">Contact</a></li>
+          <li className="hide-sm"><a href={`${base}#journey`}>Journey</a></li>
+          {updates.length > 0 && <li className="hide-sm"><Link href="/updates">Updates</Link></li>}
+          <li className="hide-sm"><a href={`${base}#work`}>Work</a></li>
+          <li className="hide-sm"><a href={`${base}#services`}>Services</a></li>
+          <li className="hide-sm"><a href={`${base}#contact`}>Contact</a></li>
           <li><ThemeToggle /></li>
           <li><a className="btn primary" href={bookHref} target="_blank" rel="noopener">Book a call</a></li>
         </ul>
