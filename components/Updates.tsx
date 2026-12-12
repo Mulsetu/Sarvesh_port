@@ -22,7 +22,7 @@ export default function Updates() {
 
   if (!sorted.length) return null;
   const list = sorted.filter(u => tag === "All" || u.tag === tag);
-  const featured = tag === "All" && list.length >= 3;
+  const featured = tag === "All" && list.length >= 2;
   const solo = list.length === 1;
 
   return (
@@ -42,11 +42,11 @@ export default function Updates() {
           </div>
         )}
 
-        <div className="u-grid">
+        <div className={`u-grid${list.length === 2 ? " u-two" : ""}`}>
           {list.slice(0, shown).map((u, k) => (
             <button key={u.date + u.title} className={`u-card${featured && k === 0 ? " u-feat" : ""}${solo ? " u-solo" : ""}`} onClick={() => setOpen(k)}>
               {u.photos?.[0]
-                ? <span className="u-img"><img src={u.photos[0]} alt="" loading="lazy" />{(u.photos.length > 1 || u.instagram) && <em>{u.photos.length > 1 && `▣ ${u.photos.length} photos`}{u.photos.length > 1 && u.instagram && " · "}{u.instagram && "Instagram"}</em>}{u.video && <i aria-hidden="true">▶</i>}</span>
+                ? <span className="u-img"><img src={u.photos[0]} alt="" loading="lazy" />{(u.photos.length > 1 || u.instagram) && <em>{u.photos.length > 1 && `▣ ${u.photos.length} photos`}{u.photos.length > 1 && u.instagram && " · "}{u.instagram && (([] as string[]).concat(u.instagram).some(l => l.includes("/reel/")) ? "▶ Reels" : "Instagram")}</em>}{u.video && <i aria-hidden="true">▶</i>}</span>
                 : <span className="u-img u-none" aria-hidden="true">{u.video ? <i>▶</i> : "✦"}</span>}
               {(featured || solo) && k === 0 && <span className="u-latest">Latest</span>}
               <span className="u-body-c">
@@ -71,10 +71,12 @@ export default function Updates() {
 function Slider({ list, at, go, close }: { list: Update[]; at: number; go: (n: number) => void; close: () => void }) {
   const u = list[at];
   const photos = u.photos || [];
-  const ig = igEmbed(u.instagram);
-  const n = photos.length + (ig ? 1 : 0); // the Instagram post is the last slide
+  const igLinks = ([] as string[]).concat(u.instagram || []);
+  const igs = igLinks.map(igEmbed).filter((x): x is string => !!x);
+  const n = photos.length + igs.length; // Instagram posts and reels come after the photos
   const [i, setI] = useState(0);
-  const onIg = !!ig && i === n - 1;
+  const ig = i >= photos.length ? igs[i - photos.length] : undefined;
+  const onIg = !!ig;
   const bg = photos[Math.min(i, photos.length - 1)];
   const [dir, setDir] = useState<1 | -1>(1);
   const [playing, setPlaying] = useState(n > 1);
@@ -156,8 +158,8 @@ function Slider({ list, at, go, close }: { list: Update[]; at: number; go: (n: n
 
       <div className="u-stagefs" onPointerDown={down} onPointerUp={up}>
         {onIg
-          ? <div key={`${at}-ig`} className={`u-ig ${dir > 0 ? "in-r" : "in-l"}`} onPointerDown={e => e.stopPropagation()} onPointerUp={e => e.stopPropagation()}>
-              <iframe src={ig!} title={`${u.title} on Instagram`} loading="lazy" allowFullScreen />
+          ? <div key={`${at}-${i}`} className={`u-ig ${dir > 0 ? "in-r" : "in-l"}`} onPointerDown={e => e.stopPropagation()} onPointerUp={e => e.stopPropagation()}>
+              <iframe src={ig} title={`${u.title} on Instagram`} loading="lazy" allowFullScreen />
             </div>
           : n > 0
           ? <img key={`${at}-${i}`} className={dir > 0 ? "in-r" : "in-l"} src={photos[i]} alt={`${u.title}, photo ${i + 1} of ${photos.length}`} draggable={false} />
@@ -202,7 +204,7 @@ function Slider({ list, at, go, close }: { list: Update[]; at: number; go: (n: n
               <div className="u-actions">
                 {u.video && n > 0 && <a className="u-pill solid" href={u.video} target="_blank" rel="noopener">▶ Watch video</a>}
                 {u.link && <a className="u-pill" href={u.link.url} target="_blank" rel="noopener">{u.link.label} ↗</a>}
-                {u.instagram && <a className="u-pill" href={u.instagram} target="_blank" rel="noopener">View on Instagram ↗</a>}
+                {igLinks.map((l, k) => <a key={l} className="u-pill" href={l} target="_blank" rel="noopener">{igLinks.length > 1 ? `Instagram ${/\/reel\//.test(l) ? "reel" : "post"} ${k + 1}` : "View on Instagram"} ↗</a>)}
               </div>
             )}
           </div>
@@ -220,9 +222,9 @@ function Slider({ list, at, go, close }: { list: Update[]; at: number; go: (n: n
                 <img src={p} alt="" loading="lazy" />
               </button>
             ))}
-            {ig && (
-              <button className={`u-th-ig${onIg ? " on" : ""}`} onClick={() => pick(n - 1)} aria-label="Instagram post"><IgLogo /></button>
-            )}
+            {igs.map((_, k) => (
+              <button key={"ig" + k} className={`u-th-ig${i === photos.length + k ? " on" : ""}`} onClick={() => pick(photos.length + k)} aria-label={`Instagram ${k + 1}`}><IgLogo /></button>
+            ))}
           </div>
         )}
       </div>

@@ -665,7 +665,9 @@ body{transition:background-color .3s,color .3s}
   .u-solo .u-text{-webkit-line-clamp:5;max-height:7.5em}
   .u-solo .u-go{display:inline-flex}
   .u-feat{grid-column:span 2;grid-row:span 2}
+  .u-two .u-feat{grid-row:auto}
   .u-feat .u-img{aspect-ratio:auto;flex:1;min-height:340px}
+  .u-feat .u-img img,.u-solo .u-img img{position:absolute;inset:0}
   .u-feat .u-title{font-size:26px}
   .u-feat .u-text{-webkit-line-clamp:3;max-height:4.5em}
 }

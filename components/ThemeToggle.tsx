@@ -1,9 +1,9 @@
 "use client";
 import { useEffect, useState } from "react";
 
-// Light by default; visitors can switch to dark and the choice is remembered.
+// Dark by default; visitors can switch to light and the choice is remembered.
 export default function ThemeToggle() {
-  const [dark, setDark] = useState(false);
+  const [dark, setDark] = useState(true);
   useEffect(() => { setDark(document.documentElement.dataset.theme === "dark"); }, []);
   const flip = () => {
     const next = !dark;

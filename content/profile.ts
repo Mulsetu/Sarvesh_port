@@ -247,7 +247,7 @@ export const honours = [
 //     text: "Invited as a guest to talk to students about building startups with AI.",
 //     photos: ["/updates/ieee-1.jpg", "/updates/ieee-2.jpg"], link: { label: "LinkedIn post", url: "https://..." } },
 // video: a YouTube or Google Drive link, shown as "Watch video".
-// instagram: an Instagram post link; it is embedded as the last slide and gets a "View on Instagram" button.
+// instagram: an Instagram post or reel link (or a list of them); each is embedded as a slide at the end, with a button.
 export const updateTags = ["Startup journey", "Events and talks", "Mentoring", "Products", "Team"] as const;
 export type Update = {
   date: string; // "2026-12-05" (or "2026-12" if you don't know the day)
@@ -257,9 +257,17 @@ export type Update = {
   photos?: string[];
   video?: string;
   link?: { label: string; url: string };
-  instagram?: string;
+  instagram?: string | string[];
 };
 export const updates: Update[] = [
+  {
+    date: "2026-11-17",
+    tag: "Startup journey",
+    title: "Growwmatics AI at Bengaluru Tech Summit 2026",
+    text: "Our own stall at Bengaluru Tech Summit 2026, 17 to 19 November at BIEC, Bengaluru (Hall 4, stall H4A279). Three days of live demos of Growwmatics AI, your own AI marketing team that runs a business's Google Business Profile 24x7 for more calls, reviews and walk-ins. Visitors scanned a QR code and got a free live Google Business Profile check on the spot, and we met founders, business owners and investors from across India.",
+    photos: ["/updates/bts-2026-1.jpg", "/updates/bts-2026-2.jpg", "/updates/bts-2026-3.jpg", "/updates/bts-2026-4.jpg", "/updates/bts-2026-5.jpg", "/updates/bts-2026-6.jpg", "/updates/bts-2026-7.jpg"],
+    instagram: ["https://www.instagram.com/reel/DfrrQBixEJs/", "https://www.instagram.com/reel/Df0EFcUT-WR/"],
+  },
   {
     date: "2026-10-31",
     tag: "Events and talks",
