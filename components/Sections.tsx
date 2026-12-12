@@ -1,5 +1,5 @@
 import ThemeToggle from "./ThemeToggle";
-import { person, clients, packages, process, testimonials } from "@/content/profile";
+import { person, clients, packages, process, testimonials, updates } from "@/content/profile";
 
 const bookHref = person.booking || person.whatsapp;
 
@@ -10,6 +10,7 @@ export function Nav() {
         <a className="brand" href="#top"><i>SG</i>{person.name}</a>
         <ul>
           <li className="hide-sm"><a href="#journey">Journey</a></li>
+          {updates.length > 0 && <li className="hide-sm"><a href="#updates">Updates</a></li>}
           <li className="hide-sm"><a href="#work">Work</a></li>
           <li className="hide-sm"><a href="#services">Services</a></li>
           <li className="hide-sm"><a href="#contact">Contact</a></li>

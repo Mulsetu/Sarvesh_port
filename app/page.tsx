@@ -3,7 +3,7 @@ import Journey from "@/components/Journey";
 import Offers from "@/components/Offers";
 import CaseStudies from "@/components/CaseStudies";
 import WorkGrid from "@/components/WorkGrid";
-import Gallery from "@/components/Gallery";
+import Updates from "@/components/Updates";
 import AskSarvesh from "@/components/AskSarvesh";
 import Motion from "@/components/Motion";
 import { Nav, Trust, Packages, Testimonials, Contact } from "@/components/Sections";
@@ -18,10 +18,10 @@ export default function Page() {
         <Hero />
         <Trust />
         <Journey />
+        <Updates />
         <Offers />
         <CaseStudies />
         <WorkGrid />
-        <Gallery />
         <Packages />
         <Testimonials />
         <Contact />

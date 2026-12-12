@@ -1,7 +1,7 @@
 // Résumé / portfolio PDF: a short, calm version of the website (content/profile.ts), laid out for A4.
 // View it at /resume. `npm run resume` saves it as public/Sarvesh-Gadkari-Resume.pdf (all links clickable).
 import type { Metadata } from "next";
-import { person, clients, caseStudies, work, packages, process, timeline, honours, workshop, skills, gallery } from "@/content/profile";
+import { person, clients, caseStudies, work, packages, process, timeline, honours, workshop, skills } from "@/content/profile";
 import "./resume.css";
 
 export const metadata: Metadata = {
@@ -193,27 +193,6 @@ export default function Resume() {
           ))}
         </ul>
       </section>
-
-      {/* ── In action: photos and videos (only when content/profile.ts has some) ── */}
-      {gallery.length > 0 && (
-        <section className="r-sheet">
-          <h2 className="r-big">In action</h2>
-          <div className="r-photos">
-            {gallery.slice(0, 9).map((g, i) => {
-              // A PDF can't play video: show the poster with a play mark, linked to the video.
-              const href = g.url || (g.src && person.site ? person.site.replace(/\/$/, "") + g.src : undefined);
-              const img = g.type === "video" ? g.poster : g.src;
-              return (
-                <Link key={i} href={g.type === "video" ? href : g.url} className={`r-photo${g.type === "video" ? " r-vid" : ""}`}>
-                  {img ? <img src={img} alt="" /> : <span className="r-noimg" />}
-                  {g.type === "video" && <i aria-hidden="true">▶</i>}
-                  <span>{g.caption}{g.type === "video" && href ? " · Watch ↗" : ""}</span>
-                </Link>
-              );
-            })}
-          </div>
-        </section>
-      )}
 
       {/* ── Page 5: how to work together ── */}
       <section className="r-sheet r-last">

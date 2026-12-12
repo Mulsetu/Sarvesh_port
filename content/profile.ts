@@ -240,13 +240,35 @@ export const honours = [
   "Secretary, IEEE PCCOE ITSOC",
 ];
 
-// "In action": photos and videos of your work (events, workshops, product demos, team, client sites).
-// Put the files in public/gallery/ and add one line each. The section stays hidden while this is empty.
-//   Photo: { type: "photo", src: "/gallery/workshop.jpg", caption: "System design workshop at Desun Academy" }
-//   Video file: { type: "video", src: "/gallery/demo.mp4", poster: "/gallery/demo.jpg", caption: "TagX demo" }
-//   YouTube or any link: { type: "video", url: "https://youtu.be/...", poster: "/gallery/talk.jpg", caption: "My talk" }
-export type GalleryItem = { type: "photo" | "video"; caption: string; src?: string; poster?: string; url?: string };
-export const gallery: GalleryItem[] = [];
+// UPDATES: your journey in photos, newest first on the site. One entry per moment:
+// events, talks, the startup journey, mentoring sessions, launches. Put photos in public/updates/.
+// The section stays hidden while this is empty. Example:
+//   { date: "2026-12-05", tag: "Events and talks", title: "Guest at IEEE Pune Section",
+//     text: "Invited as a guest to talk to students about building startups with AI.",
+//     photos: ["/updates/ieee-1.jpg", "/updates/ieee-2.jpg"], link: { label: "LinkedIn post", url: "https://..." } },
+// video: a YouTube or Google Drive link, shown as "Watch video".
+// instagram: an Instagram post link; it is embedded as the last slide and gets a "View on Instagram" button.
+export const updateTags = ["Startup journey", "Events and talks", "Mentoring", "Products", "Team"] as const;
+export type Update = {
+  date: string; // "2026-12-05" (or "2026-12" if you don't know the day)
+  tag: (typeof updateTags)[number];
+  title: string;
+  text: string;
+  photos?: string[];
+  video?: string;
+  link?: { label: string; url: string };
+  instagram?: string;
+};
+export const updates: Update[] = [
+  {
+    date: "2026-10-31",
+    tag: "Events and talks",
+    title: "Speaker at IEEE Pune Section Congress 2026",
+    text: "Invited by IEEE Pune Section as a speaker at Congress 2026, held at Vishwakarma Institute of Technology, Pune. I ran Workshop 3, the Design Thinking Challenge: the founder's journey and the five stages of design thinking, from understanding a real problem to testing a solution. The Congress theme: young entrepreneurs creating jobs, not just seeking them.",
+    photos: ["/updates/ieee-congress-2026-1.jpg", "/updates/ieee-congress-2026-2.jpg", "/updates/ieee-congress-2026-3.jpg", "/updates/ieee-congress-2026-4.jpg"],
+    instagram: "https://www.instagram.com/p/DfIPAcCoM-Q/",
+  },
+];
 
 export const workshop = { title: "High Level Design workshop at Desun Academy", url: "https://www.youtube.com/live/sAk8cX_bNIY" };
 
@@ -304,7 +326,7 @@ ${offers.map(o => `- ${o.name}: ${o.problem} ${o.fix}`).join("\n")}
 ${skills.join(", ")}
 
 # Honours
-${honours.join("; ")}
+${honours.join("; ")}${updates.length ? `\n\n# Recent updates (events, talks, mentoring, startup journey)\n${[...updates].sort((x, y) => y.date.localeCompare(x.date)).map(u => `- ${u.date} [${u.tag}] ${u.title}: ${u.text}`).join("\n")}` : ""}
 Teaching: ${workshop.title} (${workshop.url})
 
 # Contact

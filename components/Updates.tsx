@@ -1,0 +1,253 @@
+"use client";
+// "Updates": the journey in photos (events, talks, startup milestones, mentoring), newest first.
+// Hidden until content/profile.ts has updates. Tap a card to open the full-screen slider.
+import { useEffect, useRef, useState } from "react";
+import { updates, type Update } from "@/content/profile";
+
+const sorted = [...updates].sort((a, b) => b.date.localeCompare(a.date));
+const tags = ["All", ...Array.from(new Set(sorted.map(u => u.tag)))];
+const PAGE = 7;
+const SLIDE_MS = 5000;
+
+function when(date: string) {
+  const [y, m, d] = date.split("-").map(Number);
+  const month = new Date(y, (m || 1) - 1, d || 1).toLocaleString("en-GB", { month: "short" });
+  return d ? `${d} ${month} ${y}` : `${month} ${y}`;
+}
+
+export default function Updates() {
+  const [tag, setTag] = useState("All");
+  const [shown, setShown] = useState(PAGE);
+  const [open, setOpen] = useState<number | null>(null);
+
+  if (!sorted.length) return null;
+  const list = sorted.filter(u => tag === "All" || u.tag === tag);
+  const featured = tag === "All" && list.length >= 3;
+  const solo = list.length === 1;
+
+  return (
+    <section className="band updates" id="updates">
+      <div className="wrap">
+        <div className="sec-head" data-reveal>
+          <span className="kicker">Updates</span>
+          <h2>The journey, in photos</h2>
+          <p className="lede">Events, talks, mentoring and the startup journey, as it happens.</p>
+        </div>
+
+        {tags.length > 2 && (
+          <div className="u-tabs" role="tablist">
+            {tags.map(t => (
+              <button key={t} role="tab" aria-selected={tag === t} className={tag === t ? "on" : ""} onClick={() => { setTag(t); setShown(PAGE); }}>{t}</button>
+            ))}
+          </div>
+        )}
+
+        <div className="u-grid">
+          {list.slice(0, shown).map((u, k) => (
+            <button key={u.date + u.title} className={`u-card${featured && k === 0 ? " u-feat" : ""}${solo ? " u-solo" : ""}`} onClick={() => setOpen(k)}>
+              {u.photos?.[0]
+                ? <span className="u-img"><img src={u.photos[0]} alt="" loading="lazy" />{(u.photos.length > 1 || u.instagram) && <em>{u.photos.length > 1 && `▣ ${u.photos.length} photos`}{u.photos.length > 1 && u.instagram && " · "}{u.instagram && "Instagram"}</em>}{u.video && <i aria-hidden="true">▶</i>}</span>
+                : <span className="u-img u-none" aria-hidden="true">{u.video ? <i>▶</i> : "✦"}</span>}
+              {(featured || solo) && k === 0 && <span className="u-latest">Latest</span>}
+              <span className="u-body-c">
+                <span className="u-meta"><b>{u.tag}</b> · {when(u.date)}</span>
+                <span className="u-title">{u.title}</span>
+                <span className="u-text">{u.text}</span>
+                <span className="u-go">Open the story →</span>
+              </span>
+            </button>
+          ))}
+        </div>
+        {list.length > shown && <button className="btn ghost u-more" onClick={() => setShown(s => s + PAGE)}>Show more</button>}
+      </div>
+
+      {open !== null && list[open] && (
+        <Slider list={list} at={open} go={setOpen} close={() => setOpen(null)} />
+      )}
+    </section>
+  );
+}
+
+function Slider({ list, at, go, close }: { list: Update[]; at: number; go: (n: number) => void; close: () => void }) {
+  const u = list[at];
+  const photos = u.photos || [];
+  const ig = igEmbed(u.instagram);
+  const n = photos.length + (ig ? 1 : 0); // the Instagram post is the last slide
+  const [i, setI] = useState(0);
+  const onIg = !!ig && i === n - 1;
+  const bg = photos[Math.min(i, photos.length - 1)];
+  const [dir, setDir] = useState<1 | -1>(1);
+  const [playing, setPlaying] = useState(n > 1);
+  const [chrome, setChrome] = useState(true);
+  const [more, setMore] = useState(false);
+  const [full, setFull] = useState(false);
+  const root = useRef<HTMLDivElement>(null);
+  const thumbs = useRef<HTMLDivElement>(null);
+  const start = useRef<{ x: number; y: number } | null>(null);
+
+  // a new event starts at its first photo (reset during render so no stale index is ever drawn)
+  const [shownAt, setShownAt] = useState(at);
+  if (shownAt !== at) {
+    setShownAt(at); setI(0); setDir(1); setMore(false);
+    setPlaying(n > 1 && !matchMedia("(prefers-reduced-motion: reduce)").matches);
+  }
+  useEffect(() => {
+    if (matchMedia("(prefers-reduced-motion: reduce)").matches) setPlaying(false);
+  }, []);
+
+  const step = (d: 1 | -1) => { if (n < 2) return; setDir(d); setI(x => (x + d + n) % n); };
+  const pick = (k: number) => { setDir(k >= i ? 1 : -1); setI(k); setPlaying(false); };
+
+  useEffect(() => {
+    const last = document.activeElement as HTMLElement | null;
+    root.current?.focus();
+    document.body.style.overflow = "hidden";
+    const fs = () => setFull(!!document.fullscreenElement);
+    document.addEventListener("fullscreenchange", fs);
+    return () => {
+      document.body.style.overflow = "";
+      document.removeEventListener("fullscreenchange", fs);
+      if (document.fullscreenElement) document.exitFullscreen().catch(() => {});
+      last?.focus();
+    };
+  }, []);
+
+  useEffect(() => {
+    const key = (e: KeyboardEvent) => {
+      if (e.key === "Escape" && !document.fullscreenElement) close();
+      else if (e.key === "ArrowRight") { step(1); setPlaying(false); }
+      else if (e.key === "ArrowLeft") { step(-1); setPlaying(false); }
+      else if (e.key === " " && n > 1) { e.preventDefault(); setPlaying(p => !p); }
+    };
+    window.addEventListener("keydown", key);
+    return () => window.removeEventListener("keydown", key);
+  });
+
+  // keep the active thumbnail in view, and warm the next photo
+  useEffect(() => {
+    const strip = thumbs.current, el = strip?.children[i] as HTMLElement | undefined;
+    if (strip && el) strip.scrollTo({ left: el.offsetLeft - (strip.clientWidth - el.offsetWidth) / 2, behavior: "smooth" });
+    const next = photos[(i + 1) % n];
+    if (n > 1 && next) { const img = new Image(); img.src = next; }
+  }, [i, n, photos]);
+
+  const advance = () => { if (i === n - 1) setPlaying(false); else step(1); };
+
+  const toggleFull = () => {
+    if (document.fullscreenElement) document.exitFullscreen().catch(() => {});
+    else root.current?.requestFullscreen?.().catch(() => {});
+  };
+
+  const down = (e: React.PointerEvent) => { start.current = { x: e.clientX, y: e.clientY }; };
+  const up = (e: React.PointerEvent) => {
+    const s = start.current; start.current = null;
+    if (!s) return;
+    const dx = e.clientX - s.x, dy = e.clientY - s.y;
+    if (Math.abs(dx) > 50 && Math.abs(dx) > Math.abs(dy)) { step(dx < 0 ? 1 : -1); setPlaying(false); }
+    else if (dy > 90 && Math.abs(dy) > Math.abs(dx)) close();
+    else if (Math.abs(dx) < 8 && Math.abs(dy) < 8) setChrome(c => !c);
+  };
+
+  const canFull = typeof document !== "undefined" && document.fullscreenEnabled;
+
+  return (
+    <div ref={root} tabIndex={-1} className={`u-slider${chrome ? "" : " bare"}`} role="dialog" aria-modal="true" aria-label={u.title}>
+      {bg && <div key={bg} className="u-ambient" style={{ backgroundImage: `url("${bg}")` }} aria-hidden="true" />}
+
+      <div className="u-stagefs" onPointerDown={down} onPointerUp={up}>
+        {onIg
+          ? <div key={`${at}-ig`} className={`u-ig ${dir > 0 ? "in-r" : "in-l"}`} onPointerDown={e => e.stopPropagation()} onPointerUp={e => e.stopPropagation()}>
+              <iframe src={ig!} title={`${u.title} on Instagram`} loading="lazy" allowFullScreen />
+            </div>
+          : n > 0
+          ? <img key={`${at}-${i}`} className={dir > 0 ? "in-r" : "in-l"} src={photos[i]} alt={`${u.title}, photo ${i + 1} of ${photos.length}`} draggable={false} />
+          : <a className="u-vidcta" href={u.video || u.link?.url} target="_blank" rel="noopener" onPointerUp={e => e.stopPropagation()}><i>▶</i><span>{u.video ? "Watch the video" : "Open"}</span></a>}
+      </div>
+
+      <div className="u-top">
+        {n > 1 && (
+          <div className="u-bars" aria-hidden="true">
+            {Array.from({ length: n }, (_, k) => (
+              <span key={k} className={k < i ? "done" : ""}>
+                {k === i && <b key={`${at}-${i}`} style={{ animationDuration: `${SLIDE_MS}ms`, animationPlayState: playing ? "running" : "paused" }} onAnimationEnd={advance} />}
+              </span>
+            ))}
+          </div>
+        )}
+        <div className="u-bar-row">
+          <p className="u-where"><b>{u.tag}</b><span>{when(u.date)}</span></p>
+          <div className="u-ctrls">
+            {n > 1 && <span className="u-num">{String(i + 1).padStart(2, "0")} <i>/ {String(n).padStart(2, "0")}</i></span>}
+            {n > 1 && <button onClick={() => setPlaying(p => !p)} aria-label={playing ? "Pause slideshow" : "Play slideshow"}>{playing ? <Icon d="M7 5h3v14H7zM14 5h3v14h-3z" fill /> : <Icon d="M8 5v14l11-7z" fill />}</button>}
+            {canFull && <button onClick={toggleFull} aria-label={full ? "Exit full screen" : "Full screen"}>{full ? <Icon d="M9 4v5H4M15 4v5h5M9 20v-5H4M15 20v-5h5" /> : <Icon d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5" />}</button>}
+            <button className="u-close" onClick={close} aria-label="Close"><Icon d="M6 6l12 12M18 6L6 18" /></button>
+          </div>
+        </div>
+      </div>
+
+      {n > 1 && (
+        <>
+          <button className="u-arrow prev" aria-label="Previous photo" onClick={() => { step(-1); setPlaying(false); }}><Icon d="M15 5l-7 7 7 7" /></button>
+          <button className="u-arrow next" aria-label="Next photo" onClick={() => { step(1); setPlaying(false); }}><Icon d="M9 5l7 7-7 7" /></button>
+        </>
+      )}
+
+      <div className="u-cap">
+        <div className="u-cap-in">
+          <div className="u-cap-text">
+            <h3>{u.title}</h3>
+            <p className={more ? "open" : ""}>{u.text}</p>
+            {u.text.length > 140 && <button className="u-readmore" onClick={() => setMore(m => !m)}>{more ? "Show less" : "Read more"}</button>}
+            {(u.link || u.instagram || (u.video && n > 0)) && (
+              <div className="u-actions">
+                {u.video && n > 0 && <a className="u-pill solid" href={u.video} target="_blank" rel="noopener">▶ Watch video</a>}
+                {u.link && <a className="u-pill" href={u.link.url} target="_blank" rel="noopener">{u.link.label} ↗</a>}
+                {u.instagram && <a className="u-pill" href={u.instagram} target="_blank" rel="noopener">View on Instagram ↗</a>}
+              </div>
+            )}
+          </div>
+          {list.length > 1 && (
+            <span className="u-events">
+              <button className="u-pill" disabled={at === 0} onClick={() => go(at - 1)}>← Newer event</button>
+              <button className="u-pill" disabled={at === list.length - 1} onClick={() => go(at + 1)}>Older event →</button>
+            </span>
+          )}
+        </div>
+        {n > 1 && (
+          <div className="u-thumbs" ref={thumbs}>
+            {photos.map((p, k) => (
+              <button key={p + k} className={k === i ? "on" : ""} onClick={() => pick(k)} aria-label={`Photo ${k + 1}`}>
+                <img src={p} alt="" loading="lazy" />
+              </button>
+            ))}
+            {ig && (
+              <button className={`u-th-ig${onIg ? " on" : ""}`} onClick={() => pick(n - 1)} aria-label="Instagram post"><IgLogo /></button>
+            )}
+          </div>
+        )}
+      </div>
+    </div>
+  );
+}
+
+function Icon({ d, fill }: { d: string; fill?: boolean }) {
+  return (
+    <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" fill={fill ? "currentColor" : "none"} stroke={fill ? "none" : "currentColor"} strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round">
+      <path d={d} />
+    </svg>
+  );
+}
+
+// "https://www.instagram.com/p/ID/?utm..." -> "https://www.instagram.com/p/ID/embed/"
+function igEmbed(url?: string) {
+  const m = url?.match(/instagram\.com\/(p|reel|tv)\/([\w-]+)/);
+  return m ? `https://www.instagram.com/${m[1]}/${m[2]}/embed/` : null;
+}
+
+function IgLogo() {
+  return (
+    <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" fill="none" stroke="#fff" strokeWidth="2">
+      <rect x="3" y="3" width="18" height="18" rx="5" /><circle cx="12" cy="12" r="4" /><circle cx="17.5" cy="6.5" r="1" fill="#fff" stroke="none" />
+    </svg>
+  );
+}
