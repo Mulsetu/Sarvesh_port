@@ -276,6 +276,15 @@ export const updates: Update[] = [
     photos: ["/updates/gmbe-2026-1.jpg", "/updates/gmbe-2026-2.jpg", "/updates/gmbe-2026-3.jpg", "/updates/gmbe-2026-4.jpg", "/updates/gmbe-2026-5.jpg", "/updates/gmbe-2026-6.jpg"],
   },
   {
+    date: "2026-07-25",
+    tag: "Events and talks",
+    title: "High Level Design workshop with Desun Academy",
+    text: "Led a free online workshop for Desun Academy: High Level Design, Mastering Scalable and Reliable System Design. Two hours, live, on the fundamentals of system design, how to build architecture that scales and stays reliable, and the design principles and best practices I use on real products. The full session is on YouTube.",
+    photos: ["/updates/desun-hld-2026-1.jpg", "/updates/desun-hld-2026-2.jpg"],
+    video: "https://www.youtube.com/live/sAk8cX_bNIY",
+    link: { label: "LinkedIn post", url: "https://www.linkedin.com/posts/desun-academy_systemdesign-softwareengineering-techworkshop-activity-7485641472231329792-pYkJ" },
+  },
+  {
     date: "2026-10-31",
     tag: "Events and talks",
     title: "Speaker at IEEE Pune Section Congress 2026",
