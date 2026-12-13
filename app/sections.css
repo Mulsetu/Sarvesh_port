@@ -764,3 +764,30 @@ body{transition:background-color .3s,color .3s}
   .u-slider.bare .u-stagefs{padding:0}
 }
 @media(max-width:560px){.u-grid{grid-template-columns:minmax(0,1fr)}}
+
+/* Mail Sender download page */
+.ms-page{padding-top:clamp(28px,4vw,48px)}
+.ms-page h1{margin:0 0 10px}
+.ms-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:20px;max-width:820px;margin-top:28px}
+.ms-card{position:relative;background:var(--card);border:1px solid var(--line);border-radius:24px;padding:28px;display:flex;flex-direction:column;align-items:flex-start;gap:8px}
+.ms-card.ms-mine{border-color:var(--accent);box-shadow:0 0 0 1px var(--accent)}
+.ms-tag{position:absolute;top:18px;right:18px;font:600 12.5px/1 var(--text);letter-spacing:.06em;text-transform:uppercase;color:var(--accent);border:1px solid var(--accent);border-radius:999px;padding:6px 10px}
+.ms-ico{width:40px;height:40px;color:var(--ink);margin-bottom:6px}
+.ms-card h2{font-size:clamp(22px,2.4vw,26px);margin:0}
+.ms-card p{margin:0 0 12px;opacity:.8}
+.ms-card small{opacity:.65;font-size:14px}
+.ms-note{margin-top:24px;opacity:.85}
+.ms-note a{color:var(--accent)}
+.ms-how{font-size:14.5px;font-weight:600;color:var(--accent);text-decoration:none}
+.ms-guide{max-width:820px;margin-top:clamp(40px,6vw,64px);padding-top:32px;border-top:1px solid var(--line);scroll-margin-top:90px}
+.ms-guide h2{margin:0 0 10px}
+.ms-why{margin:0 0 20px;opacity:.85}
+.ms-steps{counter-reset:s;list-style:none;padding:0;margin:20px 0 0;display:grid;gap:12px}
+.ms-steps li{counter-increment:s;position:relative;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:16px 18px 16px 62px}
+.ms-steps li::before{content:counter(s);position:absolute;left:18px;top:15px;width:30px;height:30px;border-radius:50%;display:grid;place-items:center;font:700 15px var(--text);background:var(--accent);color:var(--bg)}
+.ms-steps li.ms-alt{border-style:dashed}
+.ms-steps li.ms-alt::before{content:"?"}
+.ms-steps code{font:14px ui-monospace,SFMono-Regular,Menlo,monospace;background:color-mix(in srgb,var(--ink) 8%,transparent);padding:2px 6px;border-radius:6px}
+.ms-cmd{display:flex;align-items:center;gap:10px;margin-top:12px;background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:10px 10px 10px 14px}
+.ms-cmd code{flex:1;background:none;padding:0;overflow-x:auto;white-space:nowrap}
+.ms-cmd button{flex:none;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:999px;padding:8px 14px;font:600 14px var(--text);cursor:pointer;min-height:40px}
