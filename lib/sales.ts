@@ -1,7 +1,7 @@
 // AI Sarvesh's sales brain, shared by the text chat (/api/ask) and the live voice agent (/api/live/*).
 // What it knows and how it talks is trained in content/ai-training.ts and content/profile.ts.
 import { knowledge, person } from "@/content/profile";
-import { voice, leadTypes, faqs, budgetOptions, timelineOptions, neverDo } from "@/content/ai-training";
+import { voice, leadTypes, faqs, budgetOptions, timelineOptions, neverDo, products } from "@/content/ai-training";
 import { GEMINI_BASE } from "@/lib/gemini";
 import { saveLead, cleanLead, mergeLead, isComplete, type Lead } from "@/lib/leads";
 
@@ -122,7 +122,10 @@ FAQS (answer in your own words)
 ${faqs.map(f => `Q: ${f.q}\nA: ${f.a}`).join("\n\n")}
 
 KNOWLEDGE ABOUT SARVESH
-${knowledge()}`;
+${knowledge()}
+
+PRODUCTS (apps Sarvesh built that visitors can download; explain, help install and troubleshoot)
+${products}`;
 }
 
 // Today's date for booking ("tomorrow", "next Tuesday"), in India time where Sarvesh is.
