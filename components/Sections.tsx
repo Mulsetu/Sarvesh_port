@@ -14,6 +14,7 @@ export function Nav({ base = "" }: { base?: string }) {
           <li className="hide-sm"><a href={`${base}#journey`}>Journey</a></li>
           {updates.length > 0 && <li className="hide-sm"><Link href="/updates">Updates</Link></li>}
           <li className="hide-sm"><a href={`${base}#work`}>Work</a></li>
+          <li className="hide-sm"><Link href="/students">Students</Link></li>
           <li className="hide-sm"><a href={`${base}#services`}>Services</a></li>
           <li className="hide-sm"><a href={`${base}#contact`}>Contact</a></li>
           <li><ThemeToggle /></li>

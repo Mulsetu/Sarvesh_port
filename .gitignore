@@ -12,3 +12,4 @@ leads.jsonl
 *.textClipping
 /gemini_generated_video_*.mp4
 scripts/_*.mjs
+/students/
