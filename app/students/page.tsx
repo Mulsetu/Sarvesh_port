@@ -48,7 +48,6 @@ export default async function StudentsPage() {
                     </div>
                     <span className="st-role">{s.designation}</span>
                     <p className="st-proj">{s.project}</p>
-                    {s.ai_status && <p className="st-ai"><em>AI:</em> {s.ai_status}</p>}
                     <time dateTime={s.created_at}>Joined {fmt(s.created_at)}</time>
                   </li>
                 ))}

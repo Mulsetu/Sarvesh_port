@@ -52,7 +52,6 @@ export default function StudentRegister() {
             {STATUSES.map(s => <option key={s} value={s}>{s}</option>)}
           </select>
         </label>
-        <label>AI in the project<input name="ai_status" maxLength={300} placeholder="e.g. Using Gemini for chat, not started yet" /></label>
         <label className="st-hp" aria-hidden="true">Website<input name="website" tabIndex={-1} autoComplete="off" /></label>
       </div>
       <p className="st-privacy">Only your name, designation, project and status are shown in the register. Your mobile number and email stay private.</p>

@@ -9,10 +9,10 @@ import { STATUSES, type Status } from "@/lib/statuses";
 
 export type StudentInput = {
   name: string; phone: string; email: string; designation: string;
-  project: string; status: Status; ai_status: string;
+  project: string; status: Status;
 };
 // What the public register shows.
-export type PublicStudent = Pick<StudentInput, "name" | "designation" | "project" | "status" | "ai_status"> & { created_at: string };
+export type PublicStudent = Pick<StudentInput, "name" | "designation" | "project" | "status"> & { created_at: string };
 
 export function cleanStudent(x: Record<string, unknown>): { ok: true; student: StudentInput } | { ok: false; error: string } {
   const s = (v: unknown, n: number) => (typeof v === "string" ? v.trim().replace(/\s+/g, " ").slice(0, n) : "");
@@ -21,7 +21,6 @@ export function cleanStudent(x: Record<string, unknown>): { ok: true; student: S
   const phone = s(x.phone, 20).replace(/[^\d+]/g, "");
   const designation = s(x.designation, 120);
   const project = s(x.project, 300);
-  const ai_status = s(x.ai_status, 300);
   const status = STATUSES.find(t => t === x.status);
   if (name.length < 2) return { ok: false, error: "Please enter your full name." };
   if (!/^[^@\s]+@[^@\s]+\.[a-z]{2,}$/.test(email)) return { ok: false, error: "Please enter a valid email address." };
@@ -30,7 +29,7 @@ export function cleanStudent(x: Record<string, unknown>): { ok: true; student: S
   if (!designation) return { ok: false, error: "Please enter your designation." };
   if (!project) return { ok: false, error: "Please tell us about your project." };
   if (!status) return { ok: false, error: "Please choose your project's current status." };
-  return { ok: true, student: { name, phone, email, designation, project, status, ai_status } };
+  return { ok: true, student: { name, phone, email, designation, project, status } };
 }
 
 function supabase() {
@@ -74,7 +73,7 @@ export async function listStudents(): Promise<PublicStudent[]> {
   const db = supabase();
   if (db) {
     try {
-      const r = await fetch(`${db.base}?select=name,designation,project,status,ai_status,created_at&visible=eq.true&order=created_at.desc&limit=500`, {
+      const r = await fetch(`${db.base}?select=name,designation,project,status,created_at&visible=eq.true&order=created_at.desc&limit=500`, {
         headers: db.headers, cache: "no-store", signal: AbortSignal.timeout(8000),
       });
       if (r.ok) return await r.json();
@@ -84,5 +83,5 @@ export async function listStudents(): Promise<PublicStudent[]> {
   }
   return (await readLocal()).filter(r => r.visible)
     .sort((a, b) => b.created_at.localeCompare(a.created_at))
-    .map(({ name, designation, project, status, ai_status, created_at }) => ({ name, designation, project, status, ai_status, created_at }));
+    .map(({ name, designation, project, status, created_at }) => ({ name, designation, project, status, created_at }));
 }

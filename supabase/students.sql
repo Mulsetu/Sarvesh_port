@@ -9,7 +9,6 @@ create table if not exists public.mentored_students (
   designation text not null default '',   -- e.g. "B.Tech CSE, 3rd year, PCU"
   project     text not null default '',   -- what they are building
   status      text not null default 'Idea' check (status in ('Idea','Learning','Building','Prototype ready','Live')),
-  ai_status   text not null default '',   -- how AI is used in the project right now
   visible     boolean not null default true,
   created_at  timestamptz not null default now()
 );

@@ -816,8 +816,6 @@ body{transition:background-color .3s,color .3s}
 .st-top b{font:700 17px var(--display)}
 .st-role{font-size:14px;color:var(--soft)}
 .st-proj{margin:6px 0 0}
-.st-ai{margin:0;font-size:14px;color:var(--soft)}
-.st-ai em{font-style:normal;font-weight:600;color:var(--accent)}
 .st-card time{font-size:13px;color:var(--soft);margin-top:auto;padding-top:8px}
 .st-badge{font:600 12px var(--text);border-radius:999px;padding:3px 10px;white-space:nowrap;background:color-mix(in srgb,var(--soft) 18%,transparent)}
 .st-learning{background:color-mix(in srgb,#3b82f6 20%,transparent)}
