@@ -19,6 +19,7 @@ export default function Journey() {
                 <p className="org">{t.org}</p>
                 <p className="story">{t.story}</p>
                 {t.projects && <p className="projects">{t.projects.map(x => <span key={x}>{x}</span>)}</p>}
+                {t.link && <a className="step-link" href={t.link.url} target="_blank" rel="noopener">{t.link.label} ↗</a>}
               </div>
             </li>
           ))}

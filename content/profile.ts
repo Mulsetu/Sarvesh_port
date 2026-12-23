@@ -199,7 +199,7 @@ export const testimonials: { quote: string; name: string; role: string }[] = [];
 
 // Your journey, oldest first. Shown as the animated timeline and used by AI Sarvesh.
 // No graduation year on purpose: education shows without dates.
-export type Step = { when: string; role: string; org: string; story: string; icon: string; now?: boolean; projects?: string[] };
+export type Step = { when: string; role: string; org: string; story: string; icon: string; now?: boolean; projects?: string[]; link?: { label: string; url: string } };
 export const timeline: Step[] = [
   { when: "Education", role: "B.Tech, Information Technology", org: "Pimpri Chinchwad College of Engineering (PCCOE), Pune",
     icon: "education",
@@ -218,7 +218,8 @@ export const timeline: Step[] = [
   { when: "Aug 2025 to Sep 2026", role: "CTO and founding member", org: "TrackMyStartup",
     icon: "chart",
     story: "Took the platform from zero to production in under 3 months, and it reached 500+ startups and 100+ investors in 30+ countries.",
-    projects: ["TrackMyStartup platform (web)", "Investor and advisor dashboards", "Payments and scheduling"] },
+    projects: ["TrackMyStartup platform (web)", "Investor and advisor dashboards", "Payments and scheduling"],
+    link: { label: "Track My Startup on LinkedIn", url: "https://www.linkedin.com/company/track-my-startup/posts/" } },
   { when: "From May 2026", role: "IT Engineering Head", org: "TLB Enterprises (USA)",
     icon: "office",
     story: "Ran the entire tech for this 37-year-old US company: 4 websites, an investor platform, AI agents and a work-order system.",
@@ -290,6 +291,46 @@ export const updates: Update[] = [
     photos: ["/updates/desun-hld-2026-1.jpg", "/updates/desun-hld-2026-2.jpg"],
     video: "https://www.youtube.com/live/sAk8cX_bNIY",
     link: { label: "LinkedIn post", url: "https://www.linkedin.com/posts/desun-academy_systemdesign-softwareengineering-techworkshop-activity-7485641472231329792-pYkJ" },
+  },
+  {
+    date: "2026-06",
+    tag: "Startup journey",
+    title: "International Partner at Gold Ventures Investment (GVI)",
+    text: "Honored to be named an International Partner at Gold Ventures Investment (GVI), founded and led by Kobi (Jacob) Kalderon. Thank you to Kobi Kalderon and Aleksandra Gomola for the trust and support. GVI's mission is to connect startups, investors and innovators across the globe, and I'll be helping build those bridges for the startup ecosystem: Innovate, Invest, Impact. Stronger together: global vision, local partnership.",
+    photos: ["/updates/gvi-partnership-1.jpg", "/updates/gvi-partnership-2.jpg"],
+    link: { label: "LinkedIn post", url: "https://www.linkedin.com/posts/sarvesh-gadkari-071483259_goldventuresinvestment-gvi-internationalpartnership-share-7477370493566775296-uZsU" },
+  },
+  {
+    date: "2026-03-06",
+    tag: "Startup journey",
+    title: "Pitch your startup with one link on TrackMyStartup",
+    text: "Most startup conversations start with three words: funding, fundraising, investors. Founders spend countless hours pitching the same deck again and again, so I showed a simpler way: create your startup portfolio on TrackMyStartup, activate fundraising in a few steps, and share one link with investors, mentors or anyone you want to meet. No repeated pitch decks, no long explanations. The post has a video walkthrough of the whole flow.",
+    photos: ["/updates/tms-onelink-1.jpg"],
+    link: { label: "LinkedIn post", url: "https://www.linkedin.com/posts/sarvesh-gadkari-071483259_startups-fundraising-entrepreneurs-ugcPost-7435578061636575233-wzau" },
+  },
+  {
+    date: "2025-12-08",
+    tag: "Startup journey",
+    title: "Unified Mentor Network: every founder needs the right mentor",
+    text: "When we started Mulsetu Agrotech, our biggest struggle was finding the right mentor, so we went to countless startup events and meets looking for someone who truly understood the journey. That is why I believe in the Unified Mentor Network (UMN) that Track My Startup is building: one common pool of verified founder-mentors who have lived the journey and guide startups in every domain, to be shared with incubation centers across India and globally. One right mentor can change a startup's whole direction.",
+    photos: ["/updates/tms-umn-1.jpg"],
+    link: { label: "LinkedIn post", url: "https://www.linkedin.com/posts/sarvesh-gadkari-071483259_startup-startups-founder-share-7403757516779687936-LDbR" },
+  },
+  {
+    date: "2025-11-16",
+    tag: "Startup journey",
+    title: "TMS Virtual Conference 2025: the schedule and the speakers",
+    text: "Track My Startup shared the official schedule of the TMS Virtual Conference 2025, for incubation centers and investors, co-hosted with RTIH Visakhapatnam, Antrapreneur and AIC-JKLU Foundation. Panels on the financial self-reliance of incubation centers, what CSR seeks from startups, how investors see incubated startups, and deal sourcing for angel investing, plus startup pitching sessions. Speakers included Kobi Kalderon, Founder and CEO of Gold Venture Investments, on optimizing capital raising in 2025.",
+    photos: ["/updates/tms-schedule-1.jpg", "/updates/tms-schedule-2.jpg", "/updates/tms-schedule-3.jpg", "/updates/tms-schedule-4.jpg"],
+    link: { label: "LinkedIn post", url: "https://www.linkedin.com/posts/tms-trackmystartup-schedule-ugcPost-7395703079322460160-Iqt9" },
+  },
+  {
+    date: "2025-11-11",
+    tag: "Startup journey",
+    title: "1,000+ registrations for the TMS Virtual Conference",
+    text: "We crossed 1,000 registrations for the TMS Virtual Conference, a free online event for incubation centers and investors, held 20 to 24 November 2025 and hosted by Track My Startup with RTIH Visakhapatnam, Antrapreneur and AIC-JKLU Foundation. Thank you to the whole community of incubation centers and investors for the incredible response.",
+    photos: ["/updates/tms-1k-1.jpg", "/updates/tms-1k-2.jpg"],
+    link: { label: "LinkedIn post", url: "https://www.linkedin.com/posts/sarvesh-gadkari-071483259_tmsvirtualconference-trackmystartup-milestone-share-7394075819498946560-YlQJ" },
   },
   {
     date: "2025-10-12",
