@@ -45,7 +45,7 @@ export async function POST(req: Request) {
             tools: [{ functionDeclarations: [{
               name: "show_section",
               description: "Scroll the visitor's screen to a part of the portfolio and highlight it. Call it right when you start talking about that part.",
-              parameters: { type: Type.OBJECT, properties: { section: { type: Type.STRING, enum: ["top", "trusted", "journey", "build", "work", "more-work", "services", "contact"] } }, required: ["section"] },
+              parameters: { type: Type.OBJECT, properties: { section: { type: Type.STRING, enum: ["top", "trusted", "journey", "updates", "architecture", "build", "work", "more-work", "services", "contact"] } }, required: ["section"] },
             }] }],
           },
         },

@@ -19,7 +19,8 @@ export const person = {
   phone: "+91 84858 60323",
   whatsapp: "https://wa.me/918485860323",
   linkedin: "https://www.linkedin.com/in/sarvesh-gadkari-071483259/",
-  card: "https://sarvesh.mulsetu.com/",
+  card: "https://sarvesh.mulsetu.com/", // the digital contact card ("Save my contact")
+  web: "https://sarveshgadkari.mulsetu.com", // the live portfolio website (used by AI Sarvesh)
   // The live portfolio address (shown as a link in the résumé PDF). Leave empty until the site is live.
   site: "",
   // Put your Cal.com / Calendly link here. Until then "Book a call" opens WhatsApp.
@@ -420,10 +421,10 @@ ${clients.map(c => `- ${c.name} (${c.where}): ${c.what}${c.url ? ` ${c.url}` : "
 
 # Pages on this website (point visitors to them when useful)
 - Home: intro video, journey, case studies, work, services and contact.
-- Updates (/updates): the journey in photos and videos: events, talks, awards, mentoring and the startup journey, with filters.
-- Students (/students): students Sarvesh mentors on building real products with AI. A student can register there with name, designation, project and status; only name, designation, project and status are shown publicly, phone and email stay private.
-- Mail Sender (/mail-sender): free Mac and Windows app download with install guides (see PRODUCTS).
-- Resume (/resume): his CV as a PDF.
+- Updates (${person.web}/updates): the journey in photos and videos: events, talks, awards, mentoring and the startup journey, with filters.
+- Students (${person.web}/students): students Sarvesh mentors on building real products with AI. A student can register there with name, designation, project and status; only name, designation, project and status are shown publicly, phone and email stay private.
+- Mail Sender (${person.web}/mail-sender): free Mac and Windows app download with install guides (see PRODUCTS).
+- Resume (${person.web}/resume): his CV as a PDF.
 - The AI chat and live voice call (this assistant), and a free first consultation booking.
 
 # Case studies
@@ -465,5 +466,5 @@ ${honours.join("; ")}${updates.length ? `\n\n# Updates (events, talks, awards, m
 Teaching: ${workshop.title} (${workshop.url})
 
 # Contact
-Email ${person.email}, WhatsApp/phone ${person.phone}, LinkedIn ${person.linkedin}, website card ${person.card}${person.booking ? `, book a call: ${person.booking}` : ""}`;
+Email ${person.email}, WhatsApp/phone ${person.phone}, LinkedIn ${person.linkedin}, portfolio website ${person.web}, digital contact card ${person.card}${person.booking ? `, book a call: ${person.booking}` : ""}`;
 }
