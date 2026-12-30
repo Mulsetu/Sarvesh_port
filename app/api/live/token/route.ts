@@ -13,7 +13,6 @@ const LIVE_MODEL = process.env.GEMINI_LIVE_MODEL || "gemini-3.8-live";
 // Male voices that sound human: Achird (friendly), Umbriel (easy-going), Zubenelgenubi (casual),
 // Algieba (smooth), Sadachbia (lively). Charon sounds more like an announcer.
 const VOICE = process.env.GEMINI_LIVE_VOICE || "Achird";
-const SYSTEM = salesPrompt("voice");
 
 export async function POST(req: Request) {
   if (!sameOrigin(req)) return forbidden();
@@ -35,7 +34,7 @@ export async function POST(req: Request) {
           model: LIVE_MODEL,
           config: {
             responseModalities: [Modality.AUDIO],
-            systemInstruction: SYSTEM,
+            systemInstruction: salesPrompt("voice"), // built per call so today's date is always right
             speechConfig: { voiceConfig: { prebuiltVoiceConfig: { voiceName: VOICE } } },
             inputAudioTranscription: {},
             outputAudioTranscription: {},

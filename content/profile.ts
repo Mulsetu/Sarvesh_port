@@ -383,6 +383,8 @@ export const skills = [
 
 // Text the AI assistant uses as its only source of truth.
 export function knowledge(): string {
+  const ups = [...updates].sort((x, y) => (y.date ?? "").localeCompare(x.date ?? ""))
+    .map(u => `- ${u.date ? u.date + " " : ""}[${u.tag}] ${u.title}: ${u.text}${u.link ? ` (${u.link.label}: ${u.link.url})` : ""}${u.video ? ` (Video: ${u.video})` : ""}`).join("\n");
   const cs = caseStudies.map(c =>
     `## ${c.client} (${c.where}) — role: ${c.role}\n${c.title}\nProblem: ${c.problem}\nBuilt: ${c.built.join("; ")}\nResults: ${c.results.map(r => `${r.value} ${r.label}`).join(", ")}\nStack: ${c.stack.join(", ")}\nLinks: ${c.shots.map(s => s.url).join(", ")}`).join("\n\n");
   const w = work.map(x => `- ${x.name}${x.note ? ` (${x.note})` : ""}: ${x.what}${x.url ? ` ${x.url}` : ""}`).join("\n");
@@ -390,6 +392,20 @@ export function knowledge(): string {
   return `# ${person.name}
 ${person.role}. Based in ${person.city} (IST, UTC+5:30). Contracts through ${person.company}.
 ${person.sub}
+Headline: ${person.headline}
+Promise: ${person.promise}
+By the numbers: ${proof.map(x => `${x.value}${x.suffix} ${x.label}`).join("; ")}.
+
+# Trusted by (companies shown on the site)
+${clients.map(c => `- ${c.name} (${c.where}): ${c.what}${c.url ? ` ${c.url}` : ""}`).join("\n")}
+
+# Pages on this website (point visitors to them when useful)
+- Home: intro video, journey, case studies, work, services and contact.
+- Updates (/updates): the journey in photos and videos: events, talks, awards, mentoring and the startup journey, with filters.
+- Students (/students): students Sarvesh mentors on building real products with AI. A student can register there with name, designation, project and status; only name, designation, project and status are shown publicly, phone and email stay private.
+- Mail Sender (/mail-sender): free Mac and Windows app download with install guides (see PRODUCTS).
+- Resume (/resume): his CV as a PDF.
+- The AI chat and live voice call (this assistant), and a free first consultation booking.
 
 # Case studies
 ${cs}
@@ -418,9 +434,9 @@ ${offers.map(o => `- ${o.name}: ${o.problem} ${o.fix}`).join("\n")}
 ${skills.join(", ")}
 
 # Honours
-${honours.join("; ")}${updates.length ? `\n\n# Recent updates (events, talks, mentoring, startup journey)\n${[...updates].sort((x, y) => (y.date ?? "").localeCompare(x.date ?? "")).map(u => `- ${u.date ? u.date + " " : ""}[${u.tag}] ${u.title}: ${u.text}`).join("\n")}` : ""}
+${honours.join("; ")}${updates.length ? `\n\n# Updates (events, talks, awards, mentoring, startup journey; newest first)\n${ups}` : ""}
 Teaching: ${workshop.title} (${workshop.url})
 
 # Contact
-Email ${person.email}, WhatsApp/phone ${person.phone}, LinkedIn ${person.linkedin}${person.booking ? `, book a call: ${person.booking}` : ""}`;
+Email ${person.email}, WhatsApp/phone ${person.phone}, LinkedIn ${person.linkedin}, website card ${person.card}${person.booking ? `, book a call: ${person.booking}` : ""}`;
 }

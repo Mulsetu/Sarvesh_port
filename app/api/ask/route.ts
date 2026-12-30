@@ -58,7 +58,7 @@ export async function POST(req: Request) {
   const book = reply.includes("[[BOOK]]");
   const c = reply.match(/\[\[CHIPS\]\]([\s\S]*?)\[\[\/CHIPS\]\]/);
   const chips: string[] = c ? c[1].split("|").map(s => s.trim()).filter(Boolean).slice(0, 7) : [];
-  reply = redactSecrets(reply).replace(/\[\[BOOK\]\]/g, "").replace(/\[\[CHIPS\]\][\s\S]*?(\[\[\/CHIPS\]\]|$)/g, "").replace(/\[\[LEAD\]\][\s\S]*?(\[\[\/LEAD\]\]|$)/g, "").trim();
+  reply = redactSecrets(reply).replace(/\[\[BOOK\]\]/g, "").replace(/\[\[CHIPS\]\][\s\S]*?(\[\[\/CHIPS\]\]|$)/g, "").replace(/\[\[LEAD\]\][\s\S]*?(\[\[\/LEAD\]\]|$)/g, "").replace(/\[\[[^\]]{0,60}\]\]/g, "").trim();
 
   const { lead, complete, notified } = await updateLead({
     key, session: sessionId(body.session), messages: [...messages, { role: "assistant", content: reply }],
