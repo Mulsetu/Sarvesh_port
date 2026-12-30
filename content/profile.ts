@@ -11,7 +11,7 @@ export const person = {
   timezone: "Asia/Kolkata",
   company: "Mulsetu Agrotech Pvt. Ltd.",
   headline: "Websites, apps, AI calling agents and WhatsApp automation that bring businesses more customers.",
-  pitch: "I build websites, mobile apps, AI calling agents, WhatsApp automation and custom software that help businesses get more customers and cut manual work.",
+  pitch: "As a solution architect, I study how your business really runs, design the right solution, and build it: websites, apps, AI agents and automation. I also mentor students and early-stage founders.",
   promise: "You don't need a big agency or a big budget. You need a tech partner who owns the result.",
   sub:
     "I'm CTO at Growwmatics, where we build AI that brings businesses customers from Google and WhatsApp. Before that, I ran the entire tech for TLB Enterprises, a 37-year-old US company, and took TrackMyStartup to 500+ startups in 30 countries.",
@@ -38,6 +38,8 @@ export const intro = {
     "Today I'm CTO at Growwmatics, building AI that grows local businesses.",
     "Before that, I ran the entire tech for TLB Enterprises, a 37-year-old US company, and as CTO took TrackMyStartup to 500+ startups in 30 countries.",
     "With my company Mulsetu, we become your own tech team: your CTO, developers and designers.",
+    "Before we build anything, I map how your business really runs and design the right solution for you.",
+    "And I mentor students and young founders on building real startups with AI.",
     "I'm in Pune, India. When you log off, my day starts, so you wake up to progress.",
     "Scroll down to see my journey and my work, or ask my AI twin in the corner. Let's build it.",
   ],
