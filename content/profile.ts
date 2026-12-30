@@ -376,6 +376,23 @@ export const offers = [
   { icon: "🚀", name: "SaaS and MVP development", problem: "You have an idea and need it live, fast.", fix: "From idea to a launched product in weeks, with login, payments and admin." },
 ];
 
+// SOLUTION ARCHITECTURE AND CONSULTING: how I work out the right solution for a business owner.
+// Shown as its own section on the home page and used by AI Sarvesh. (Not used by the resume.)
+export const architecture = {
+  kicker: "Solution architecture and consulting",
+  title: "I map how your business really runs, then design the right solution.",
+  lede: "Most owners know something is slow, costly or messy, but not exactly where, or what to do about it. Before any code, I study your whole process from the first customer enquiry to payment and reporting, find where time, money and customers are lost, and design the solution that fits your business. Sometimes that is a custom system. Sometimes it is a tool you already own, used properly. You get an honest answer either way.",
+  steps: [
+    { n: "01", title: "Understand your business", text: "I sit with you and your team and learn how work flows today: who does what, with which tools, and what a good week looks like." },
+    { n: "02", title: "Map the whole process", text: "Every step, person, tool and handoff, from the first enquiry to delivery, billing and reports, drawn on one clear map." },
+    { n: "03", title: "Find what to fix", text: "We spot where hours, money and customers leak, then rank the fixes by impact: what to automate, what to build, what to leave alone." },
+    { n: "04", title: "Design the solution", text: "The right architecture for you: apps, AI agents, integrations and data, with honest build-versus-buy advice, so you never pay for what you don't need." },
+    { n: "05", title: "Roadmap and fixed quote", text: "A phased plan with timeline and a fixed quote. Then I build it with my team, or hand the blueprint to your own developers." },
+  ],
+  gets: ["Process map of your business", "Gaps and quick wins, ranked", "Solution blueprint and tech stack", "Phased roadmap", "Fixed quote", "You own everything"],
+  for: "Owners and founders running on spreadsheets, WhatsApp and memory; teams whose tools don't talk to each other; anyone about to hire developers who first needs to know what to build.",
+};
+
 export const skills = [
   "React", "Next.js", "TypeScript", "Node.js", "Supabase", "PostgreSQL", "Python", "Django", "Flask",
   "OpenAI and Claude APIs", "AI agents", "Voice agents", "Data pipelines", "Razorpay", "PayPal", "Vercel", "CI/CD",
@@ -419,7 +436,15 @@ ${p}
 # Other ways to work with Sarvesh
 - Hire Sarvesh: open to senior roles (CTO, fractional CTO, Head of Engineering, senior AI / full-stack engineer), remote or on-site.
 - Hire developers: one dedicated developer or a small team from Mulsetu that works as the client's in-house tech team, managed by Sarvesh.
-- Tech and AI consulting: tech and AI strategy, architecture and code reviews, choosing a stack, rescuing struggling products, fractional CTO advice.
+- Solution architecture and consulting: I study the business owner's whole process end to end, find where time, money and customers are lost, and design the right solution (apps, AI agents, automation, integrations), then give a roadmap and fixed quote. Also tech and AI strategy, architecture and code reviews, choosing a stack, rescuing struggling products, fractional CTO advice.
+
+# Solution architecture and consulting (a major part of what Sarvesh does)
+${architecture.lede}
+How it works:
+${architecture.steps.map(x => `${x.n} ${x.title}: ${x.text}`).join("\n")}
+You get: ${architecture.gets.join("; ")}.
+Best for: ${architecture.for}
+It starts with the free first consultation (20 minutes).
 
 # How a project runs
 ${process.map(x => `${x.step}: ${x.text}`).join("\n")}

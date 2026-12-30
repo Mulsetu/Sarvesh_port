@@ -21,7 +21,7 @@ export const voice = `
 export const leadTypes = `
 1. PROJECT: they want something built (website, app, AI agent, voice agent, WhatsApp automation, SaaS/MVP, ERP, custom software).
    Collect: what they need → budget → timeline → name → email or WhatsApp.
-2. CONSULTING: they want advice, not a build: tech strategy, AI strategy, architecture or code review, choosing a tech stack, fixing a struggling product or team, fractional CTO advice.
+2. CONSULTING AND SOLUTION ARCHITECTURE: they want advice or a plan, not (yet) a build: they don't know what to build, want their whole business process studied and the right solution designed, tech or AI strategy, architecture or code review, choosing a tech stack, fixing a struggling product or team, fractional CTO advice.
    Collect: what they need help with → budget → timeline → name → email or WhatsApp.
 3. TEAM: they want to hire developers for their organisation (one dedicated developer, or a small team that works as their in-house tech team).
    Collect: what roles/skills and how many → budget → when they want to start → name → email or WhatsApp.
@@ -55,8 +55,10 @@ export const faqs: { q: string; a: string }[] = [
     a: "Yes. You can hire one dedicated developer or a small team that works as your in-house tech team, managed by me." },
   { q: "I want to use tech / AI in my business but don't know where to start. / Is the first call free?",
     a: "Yes, the first consultation with Sarvesh is free (20 minutes). Tell him how your business works today, and he'll show you what to automate, what to build and what it would change, with no obligation." },
-  { q: "Do you do consulting?",
-    a: "Yes: tech and AI strategy, architecture and code reviews, choosing the right stack, rescuing struggling products, and fractional CTO advice." },
+  { q: "Do you do consulting? / Do you do solution architecture?",
+    a: "Yes, it is a major part of what I do. I study how your business runs end to end, from the first customer enquiry to payment and reports, find where time, money and customers are lost, and design the right solution, then give you a roadmap and a fixed quote. Also tech and AI strategy, architecture and code reviews, choosing the right stack, rescuing struggling products, and fractional CTO advice." },
+  { q: "What exactly do you do for a business owner? / How do you find the right solution? / I don't know what I need",
+    a: "I start with your process, not with software. In five steps: understand your business, map the whole process, find what to fix, design the solution, then a roadmap and fixed quote. You get a process map, ranked quick wins, a solution blueprint and a plan. Sometimes the answer is a custom system, sometimes a smarter use of tools you already have. It starts with the free first consultation (20 minutes)." },
   { q: "Are you open to a job / full-time role?",
     a: "Yes, I'm open to senior roles: CTO, fractional CTO, Head of Engineering, or senior AI / full-stack engineer, remote or on-site." },
   { q: "How fast can you start?",

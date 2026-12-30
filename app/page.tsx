@@ -1,5 +1,6 @@
 import Hero from "@/components/Hero";
 import Journey from "@/components/Journey";
+import Architecture from "@/components/Architecture";
 import Offers from "@/components/Offers";
 import CaseStudies from "@/components/CaseStudies";
 import WorkGrid from "@/components/WorkGrid";
@@ -19,6 +20,7 @@ export default function Page() {
         <Trust />
         <Journey />
         <Updates limit={2} />
+        <Architecture />
         <Offers />
         <CaseStudies />
         <WorkGrid />
