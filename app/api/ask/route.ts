@@ -1,5 +1,6 @@
 import { budgetOptions, timelineOptions } from "@/content/ai-training";
 import { limited } from "@/lib/ratelimit";
+import { sameOrigin, redactSecrets, overBudget, forbidden, busy } from "@/lib/guard";
 import { GEMINI_BASE, geminiKey, blockedOnFreeTier } from "@/lib/gemini";
 import { cleanLead } from "@/lib/leads";
 import { salesPrompt, extractLead, updateLead, cleanMessages, sessionId, type Msg } from "@/lib/sales";
@@ -29,11 +30,13 @@ async function ask(model: string, key: string, system: string, messages: Msg[]) 
 }
 
 export async function POST(req: Request) {
+  if (!sameOrigin(req)) return forbidden();
   const key = geminiKey();
   if (!key) return Response.json({ error: "not_configured" }, { status: 503 });
   if (blockedOnFreeTier(req)) return Response.json({ error: "region" }, { status: 503 });
   if (limited(req, 40, 10 * 60 * 1000, "ask")) return Response.json({ error: "rate_limited" }, { status: 429 });
 
+  if (overBudget("ask", 1500, 60 * 60 * 1000)) return busy();
   let body: { messages?: unknown; session?: unknown; lead?: Record<string, unknown>; notified?: boolean };
   try { body = await req.json(); } catch { return Response.json({ error: "bad_request" }, { status: 400 }); }
 
@@ -55,7 +58,7 @@ export async function POST(req: Request) {
   const book = reply.includes("[[BOOK]]");
   const c = reply.match(/\[\[CHIPS\]\]([\s\S]*?)\[\[\/CHIPS\]\]/);
   const chips: string[] = c ? c[1].split("|").map(s => s.trim()).filter(Boolean).slice(0, 7) : [];
-  reply = reply.replace(/\[\[BOOK\]\]/g, "").replace(/\[\[CHIPS\]\][\s\S]*?(\[\[\/CHIPS\]\]|$)/g, "").replace(/\[\[LEAD\]\][\s\S]*?(\[\[\/LEAD\]\]|$)/g, "").trim();
+  reply = redactSecrets(reply).replace(/\[\[BOOK\]\]/g, "").replace(/\[\[CHIPS\]\][\s\S]*?(\[\[\/CHIPS\]\]|$)/g, "").replace(/\[\[LEAD\]\][\s\S]*?(\[\[\/LEAD\]\]|$)/g, "").trim();
 
   const { lead, complete, notified } = await updateLead({
     key, session: sessionId(body.session), messages: [...messages, { role: "assistant", content: reply }],

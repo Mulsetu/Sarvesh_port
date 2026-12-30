@@ -1,4 +1,5 @@
 import { limited } from "@/lib/ratelimit";
+import { sameOrigin, overBudget, forbidden } from "@/lib/guard";
 import { GEMINI_BASE, geminiKey, blockedOnFreeTier } from "@/lib/gemini";
 
 export const dynamic = "force-dynamic";
@@ -7,6 +8,7 @@ export const dynamic = "force-dynamic";
 // GEMINI_VOICE = a prebuilt voice name (default "Charon") or YOUR replicated voice id ("voice_...").
 // If this fails for any reason the site falls back to the visitor's browser voice.
 export async function POST(req: Request) {
+  if (!sameOrigin(req)) return forbidden();
   const key = geminiKey();
   if (!key || (process.env.GEMINI_VOICE_ENABLED || "on").toLowerCase() === "off") {
     return Response.json({ error: "not_configured" }, { status: 404 });
@@ -14,6 +16,7 @@ export async function POST(req: Request) {
   if (blockedOnFreeTier(req)) return Response.json({ error: "region" }, { status: 404 });
   if (limited(req, 40, 10 * 60 * 1000, "tts")) return Response.json({ error: "rate_limited" }, { status: 429 });
 
+  if (overBudget("tts", 600, 60 * 60 * 1000)) return Response.json({ error: "busy" }, { status: 404 });
   let text = "";
   try { text = String((await req.json()).text || "").slice(0, 900).trim(); } catch { /* empty */ }
   if (!text) return Response.json({ error: "bad_request" }, { status: 400 });

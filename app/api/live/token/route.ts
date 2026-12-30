@@ -1,5 +1,6 @@
 import { GoogleGenAI, Modality, EndSensitivity, Type } from "@google/genai";
 import { limited } from "@/lib/ratelimit";
+import { sameOrigin, overBudget, forbidden, busy } from "@/lib/guard";
 import { geminiKey, blockedOnFreeTier } from "@/lib/gemini";
 import { salesPrompt } from "@/lib/sales";
 
@@ -15,11 +16,13 @@ const VOICE = process.env.GEMINI_LIVE_VOICE || "Achird";
 const SYSTEM = salesPrompt("voice");
 
 export async function POST(req: Request) {
+  if (!sameOrigin(req)) return forbidden();
   const key = geminiKey();
   if (!key || (process.env.GEMINI_VOICE_ENABLED || "on").toLowerCase() === "off") return Response.json({ error: "not_configured" }, { status: 503 });
   if (blockedOnFreeTier(req)) return Response.json({ error: "region" }, { status: 503 });
   if (limited(req, 8, 10 * 60 * 1000, "live")) return Response.json({ error: "rate_limited" }, { status: 429 });
 
+  if (overBudget("live", 120, 60 * 60 * 1000)) return busy();
   try {
     const ai = new GoogleGenAI({ apiKey: key });
     const now = Date.now();

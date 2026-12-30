@@ -1,10 +1,12 @@
 import { limited } from "@/lib/ratelimit";
+import { sameOrigin, forbidden } from "@/lib/guard";
 import { addStudent, cleanStudent } from "@/lib/students";
 
 export const dynamic = "force-dynamic";
 
 // A student registers from the form on /students.
 export async function POST(req: Request) {
+  if (!sameOrigin(req)) return forbidden();
   if (limited(req, 5, 60 * 60 * 1000, "students")) {
     return Response.json({ error: "Too many registrations from this network. Please try again later." }, { status: 429 });
   }

@@ -1,4 +1,5 @@
 import { limited } from "@/lib/ratelimit";
+import { sameOrigin, overBudget, forbidden, busy } from "@/lib/guard";
 import { geminiKey } from "@/lib/gemini";
 import { updateLead, cleanMessages, sessionId } from "@/lib/sales";
 
@@ -7,9 +8,11 @@ export const dynamic = "force-dynamic";
 // The browser sends the voice call's live transcript here after each turn;
 // we pull out the lead details and save them like the text chat does.
 export async function POST(req: Request) {
+  if (!sameOrigin(req)) return forbidden();
   const key = geminiKey();
   if (!key) return Response.json({ error: "not_configured" }, { status: 503 });
   if (limited(req, 80, 10 * 60 * 1000, "lead")) return Response.json({ error: "rate_limited" }, { status: 429 });
+  if (overBudget("lead", 1500, 60 * 60 * 1000)) return busy();
   let body: { messages?: unknown; session?: unknown; lead?: Record<string, unknown>; notified?: boolean };
   try { body = await req.json(); } catch { return Response.json({ error: "bad_request" }, { status: 400 }); }
   const messages = cleanMessages(body.messages, 60);
