@@ -2,6 +2,7 @@ import Hero from "@/components/Hero";
 import Journey from "@/components/Journey";
 import Architecture from "@/components/Architecture";
 import Offers from "@/components/Offers";
+import Faq from "@/components/Faq";
 import CaseStudies from "@/components/CaseStudies";
 import WorkGrid from "@/components/WorkGrid";
 import Updates from "@/components/Updates";
@@ -25,6 +26,7 @@ export default function Page() {
         <CaseStudies />
         <WorkGrid />
         <Packages />
+        <Faq />
         <Testimonials />
         <Contact />
       </main>

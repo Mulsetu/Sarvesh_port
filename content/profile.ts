@@ -6,12 +6,12 @@
 
 export const person = {
   name: "Sarvesh Gadkari",
-  role: "CTO at Growwmatics, founder of Mulsetu, and AI product engineer",
+  role: "Startup founder, entrepreneur and AI product builder; CTO at Growwmatics, founder of Mulsetu, and business solution architect",
   city: "Pune, India",
   timezone: "Asia/Kolkata",
   company: "Mulsetu Agrotech Pvt. Ltd.",
   headline: "Websites, apps, AI calling agents and WhatsApp automation that bring businesses more customers.",
-  pitch: "As a solution architect, I study how your business really runs, design the right solution, and build it: websites, apps, AI agents and automation. I also mentor students and early-stage founders.",
+  pitch: "Startup founder and AI product builder. As a business solution architect, I study how your business really runs, design the right solution, and build it. I also mentor students and early-stage founders.",
   promise: "You don't need a big agency or a big budget. You need a tech partner who owns the result.",
   sub:
     "I'm CTO at Growwmatics, where we build AI that brings businesses customers from Google and WhatsApp. Before that, I ran the entire tech for TLB Enterprises, a 37-year-old US company, and took TrackMyStartup to 500+ startups in 30 countries.",
@@ -396,6 +396,36 @@ export const architecture = {
   for: "Owners and founders running on spreadsheets, WhatsApp and memory; teams whose tools don't talk to each other; anyone about to hire developers who first needs to know what to build.",
 };
 
+// FAQ on the home page: written around what people actually search for (AI voice agents, chatbots, WhatsApp
+// automation, fractional CTO, solution architecture, mentoring). No prices and no promises, same as AI Sarvesh.
+// Also published as FAQPage structured data and in /llms.txt.
+export const faq: { q: string; a: string }[] = [
+  { q: "What is an AI voice agent, and what can it do for my business?",
+    a: "An AI voice agent answers phone calls for you, 24/7, in natural speech. It can book appointments, answer common questions, qualify leads and hand the hot ones to your team, so you stop missing calls after hours. I build voice agents for businesses, and AI Sarvesh on this site is one: you can talk to it live, by voice, right now." },
+  { q: "Can you build an AI calling agent for my business?",
+    a: "Yes. I design the call flow around how your business really works, connect it to your calendar, CRM or WhatsApp, and launch it. A voice or WhatsApp agent typically goes live in about 2 to 3 weeks after the scope is agreed. The first step is a free 20-minute consultation." },
+  { q: "Can you build an AI chatbot or WhatsApp automation for my business?",
+    a: "Yes. I build AI chatbots and WhatsApp agents that reply to enquiries instantly, qualify leads, send reminders and pass the conversation to your team or CRM. Growwmatics, where I am CTO, is built on exactly this: answering leads on WhatsApp 24/7." },
+  { q: "What does a business solution architect do?",
+    a: "A solution architect works out the right solution before anything is built. I study how your business really runs, from the first customer enquiry to payment and reports, find where time, money and customers are lost, and design the fix: a custom system, AI agents, automation, or smarter use of tools you already own. You get a process map, a blueprint, a roadmap and a fixed quote." },
+  { q: "What is a fractional CTO or CTO as a service, and do I need one?",
+    a: "It means having a CTO's judgement and leadership without hiring one full-time. If you are a non-technical founder, or your product and developers lack direction, a fractional CTO chooses the technology, plans the roadmap and leads the build. I work this way as a monthly tech partner plan, and I have been CTO at Growwmatics and TrackMyStartup." },
+  { q: "How much does a website, app or AI agent cost?",
+    a: "Every project is different, so there is no one price. After a free 20-minute consultation you get a written scope, a timeline and a fixed quote, so you know the full cost before anything starts." },
+  { q: "How long does it take to build an MVP, app or website?",
+    a: "As a guide: a website goes live in about 1 to 2 weeks, an AI agent in about 2 to 3 weeks, and a launch-ready MVP web or mobile app in about 4 weeks. The exact timeline is confirmed after the scope is agreed." },
+  { q: "Do you mentor startup founders and students?",
+    a: "Yes. I mentor students and early-stage founders on building real products and startups with AI, and I have spoken at PCCOE Pune and the IEEE Pune Section Congress. Students can register on the Students page. I decide personally who I mentor after reading their details." },
+  { q: "Can I hire developers from your team?",
+    a: "Yes. You can hire one dedicated developer or a small team from Mulsetu that works as your in-house tech team, managed by me." },
+  { q: "Do you work with clients outside India?",
+    a: "Yes. I work with clients across the US, Europe, the Gulf and India, with overlap in your time zone, weekly demos and updates on WhatsApp, Slack or email." },
+  { q: "Who owns the code and the product?",
+    a: "You do, 100%. It lives in your own accounts from day one." },
+  { q: "How do I get started?",
+    a: "Book a free 20-minute consultation, or just ask AI Sarvesh a question by chat or voice. Tell me how your business works today and I will show you what to automate, what to build and what it would change, with no obligation." },
+];
+
 export const skills = [
   "React", "Next.js", "TypeScript", "Node.js", "Supabase", "PostgreSQL", "Python", "Django", "Flask",
   "OpenAI and Claude APIs", "AI agents", "Voice agents", "Data pipelines", "Razorpay", "PayPal", "Vercel", "CI/CD",
@@ -448,6 +478,9 @@ ${architecture.steps.map(x => `${x.n} ${x.title}: ${x.text}`).join("\n")}
 You get: ${architecture.gets.join("; ")}.
 Best for: ${architecture.for}
 It starts with the free first consultation (20 minutes).
+
+# Frequently asked questions (shown on the home page)
+${faq.map(f => `Q: ${f.q}\nA: ${f.a}`).join("\n\n")}
 
 # How a project runs
 ${process.map(x => `${x.step}: ${x.text}`).join("\n")}
