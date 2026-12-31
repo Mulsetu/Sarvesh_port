@@ -137,7 +137,7 @@ export function Contact() {
           </div>
         </div>
       </section>
-      <footer className="footer"><span>{person.name}, {person.city}</span><span>Contracts and invoicing: {person.company}</span></footer>
+      <footer className="footer"><span>{person.name}, {person.base} · <Link href="/nashik">Nashik</Link> · <Link href="/pune">Pune</Link></span><span>Contracts and invoicing: {person.company}</span></footer>
     </>
   );
 }

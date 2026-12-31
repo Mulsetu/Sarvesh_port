@@ -18,12 +18,13 @@ export const keywords = [
   "business process consulting", "business process mapping", "startup CTO",
   // specific and local
   "AI voice agent", "AI calling agent", "AI developer India", "freelance full stack developer Pune", "app developer Pune",
-  "software consultant India", "Pune", "India", "Growwmatics", "Mulsetu",
+  "freelance full stack developer Nashik", "app developer Nashik", "AI developer Nashik", "software consultant India",
+  "remote CTO", "Nashik", "Pune", "India", "Growwmatics", "Mulsetu",
 ];
 
 export const title = `${person.name} | Startup Founder, AI Product Builder, Solution Architect`;
 export const description =
-  "Sarvesh Gadkari is a startup founder, entrepreneur and AI product builder in Pune, India. Business solution architect: CTO at Growwmatics, founder of Mulsetu, former CTO of TrackMyStartup.";
+  "Sarvesh Gadkari is a startup founder, entrepreneur and AI product builder in Nashik and Pune, India, working remotely worldwide. Business solution architect: CTO at Growwmatics, founder of Mulsetu, former CTO of TrackMyStartup.";
 
 // JSON-LD (schema.org): tells Google and AI assistants who this is, in a machine-readable way.
 export function jsonLd() {
@@ -39,7 +40,10 @@ export function jsonLd() {
         image: `${SITE}/me.jpg`,
         jobTitle: "Startup Founder, Entrepreneur, AI Product Builder and Business Solution Architect",
         description,
-        address: { "@type": "PostalAddress", addressLocality: "Pune", addressCountry: "IN" },
+        address: [
+          { "@type": "PostalAddress", addressLocality: "Nashik", addressRegion: "Maharashtra", addressCountry: "IN" },
+          { "@type": "PostalAddress", addressLocality: "Pune", addressRegion: "Maharashtra", addressCountry: "IN" },
+        ],
         worksFor: { "@type": "Organization", name: "Growwmatics", url: "https://growwmatics.com/" },
         alumniOf: { "@type": "CollegeOrUniversity", name: "Pimpri Chinchwad College of Engineering (PCCOE), Pune" },
         award: honours.slice(0, 2),
@@ -70,7 +74,7 @@ export function jsonLd() {
         name: `${person.name}: solution architecture, AI and software development`,
         url: SITE,
         provider: { "@id": personId },
-        areaServed: "Worldwide",
+        areaServed: [{ "@type": "City", name: "Nashik" }, { "@type": "City", name: "Pune" }, { "@type": "Country", name: "India" }, "Worldwide"],
         serviceType: [
           "Business solution architecture and consulting", "Business process mapping", "AI automation", "AI agents", "AI chatbots",
           "AI voice and calling agents", "WhatsApp automation", "Website development", "Mobile app development",
@@ -90,7 +94,7 @@ export function llmsTxt() {
     `> ${description}`,
     "",
     "## Who he is",
-    `- Startup founder, entrepreneur and AI product builder, and a business solution architect, based in ${person.city}.`,
+    `- Startup founder, entrepreneur and AI product builder, and a business solution architect, based in ${person.base}, and available remotely worldwide.`,
     "- Current role: CTO at Growwmatics (AI that keeps local businesses active on Google and answers their leads on WhatsApp, 24/7).",
     `- Founder and CEO of ${person.company} (Mulsetu), which works as an in-house tech team for clients.`,
     "- Past roles: CTO and founding member at TrackMyStartup (platform that reached 500+ startups and 100+ investors in 30+ countries); ran the entire tech for TLB Enterprises, a 37-year-old US company.",
@@ -109,6 +113,8 @@ export function llmsTxt() {
     ...faq.flatMap(f => [`### ${f.q}`, f.a, ""]),
     "## Pages",
     `- [Home and portfolio](${SITE}/)`,
+    `- [Nashik: what he builds for businesses in Nashik](${SITE}/nashik)`,
+    `- [Pune: startup founder, AI product builder and solution architect in Pune](${SITE}/pune)`,
     `- [Updates: events, talks, awards and the startup journey](${SITE}/updates)`,
     `- [Mentored students](${SITE}/students)`,
     `- [Mail Sender: free desktop app for personal one-to-one email](${SITE}/mail-sender)`,

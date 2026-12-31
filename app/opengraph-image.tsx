@@ -12,7 +12,7 @@ export default function Image() {
         <div style={{ display: "flex", fontSize: 30, color: "#a6e36a", letterSpacing: 4, textTransform: "uppercase" }}>Portfolio</div>
         <div style={{ display: "flex", fontSize: 92, fontWeight: 800, marginTop: 18, lineHeight: 1.05 }}>Sarvesh Gadkari</div>
         <div style={{ display: "flex", fontSize: 44, marginTop: 22, color: "#c9d3c5", lineHeight: 1.25 }}>Startup founder, entrepreneur and AI product builder</div>
-        <div style={{ display: "flex", fontSize: 30, marginTop: 38, color: "#a6e36a" }}>Business solution architect · CTO at Growwmatics · Pune, India</div>
+        <div style={{ display: "flex", fontSize: 30, marginTop: 38, color: "#a6e36a" }}>Business solution architect · CTO at Growwmatics · Nashik · Pune · Remote</div>
       </div>
     ),
     size,

@@ -858,3 +858,14 @@ body{transition:background-color .3s,color .3s}
 .faq-list summary::after{content:"+";flex:none;width:28px;height:28px;border-radius:50%;background:var(--mist);color:var(--accent);display:grid;place-items:center;font-size:20px;line-height:1;transition:transform .2s}
 .faq-list details[open] summary::after{content:"−"}
 .faq-list details p{margin:0;padding:0 0 18px;color:var(--soft);font-size:15.5px;max-width:78ch}
+
+/* City pages */
+.city h1{font-size:clamp(32px,4.6vw,56px);line-height:1.08}
+.city .st-h{margin:0 0 16px}
+.city-proof{margin:0 0 12px;padding:0;list-style:none;display:grid;gap:10px;max-width:920px}
+.city-proof li{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 16px 12px 40px;position:relative;font-size:15.5px}
+.city-proof li::before{content:"✓";position:absolute;left:16px;color:var(--accent);font-weight:700}
+.city .faq-list{margin-bottom:clamp(24px,3.5vw,40px)}
+.city .arch-for a{color:var(--accent);font-weight:600}
+.city .arch-for{margin:0 0 40px}
+.city .arch-foot .arch-for{margin:0}

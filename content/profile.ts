@@ -7,7 +7,8 @@
 export const person = {
   name: "Sarvesh Gadkari",
   role: "Startup founder, entrepreneur and AI product builder; CTO at Growwmatics, founder of Mulsetu, and business solution architect",
-  city: "Pune, India",
+  city: "Pune, India", // used by the résumé, which stays as it is
+  base: "Nashik and Pune, India", // where he works from (site, AI and search engines use this); also fully remote
   timezone: "Asia/Kolkata",
   company: "Mulsetu Agrotech Pvt. Ltd.",
   headline: "Websites, apps, AI calling agents and WhatsApp automation that bring businesses more customers.",
@@ -41,7 +42,7 @@ export const intro = {
     "With my company Mulsetu, we become your own tech team: your CTO, developers and designers.",
     "Before we build anything, I map how your business really runs and design the right solution for you.",
     "And I mentor students and young founders on building real startups with AI.",
-    "I'm in Pune, India. When you log off, my day starts, so you wake up to progress.",
+    "I work from Nashik and Pune, and remotely with clients worldwide. When you log off, my day starts, so you wake up to progress.",
     "Scroll down to see my journey and my work, or ask my AI twin in the corner. Let's build it.",
   ],
 };
@@ -418,12 +419,68 @@ export const faq: { q: string; a: string }[] = [
     a: "Yes. I mentor students and early-stage founders on building real products and startups with AI, and I have spoken at PCCOE Pune and the IEEE Pune Section Congress. Students can register on the Students page. I decide personally who I mentor after reading their details." },
   { q: "Can I hire developers from your team?",
     a: "Yes. You can hire one dedicated developer or a small team from Mulsetu that works as your in-house tech team, managed by me." },
+  { q: "Where are you based, and do you work remotely?",
+    a: "I work from Nashik and Pune in India, and remotely with clients across India, the US, Europe and the Gulf. Everything runs smoothly over video calls and WhatsApp, with overlap in your time zone." },
   { q: "Do you work with clients outside India?",
     a: "Yes. I work with clients across the US, Europe, the Gulf and India, with overlap in your time zone, weekly demos and updates on WhatsApp, Slack or email." },
   { q: "Who owns the code and the product?",
     a: "You do, 100%. It lives in your own accounts from day one." },
   { q: "How do I get started?",
     a: "Book a free 20-minute consultation, or just ask AI Sarvesh a question by chat or voice. Tell me how your business works today and I will show you what to automate, what to build and what it would change, with no obligation." },
+];
+
+// Local pages: /nashik and /pune. Only real facts (his projects, events and services); no invented clients.
+export type City = {
+  slug: "nashik" | "pune"; name: string; other: { slug: string; name: string };
+  title: string; description: string; h1: string; lede: string;
+  who: string[]; build: { icon: string; name: string; text: string }[];
+  proof: string[]; faq: { q: string; a: string }[];
+};
+export const cities: City[] = [
+  {
+    slug: "nashik", name: "Nashik", other: { slug: "pune", name: "Pune" },
+    title: "AI, software and business solution architect in Nashik",
+    description: "Sarvesh Gadkari works from Nashik: a startup founder and business solution architect who designs and builds websites, apps, AI agents and WhatsApp automation for Nashik businesses. Free first consultation.",
+    h1: "AI, software and business solution architecture for Nashik businesses",
+    lede: "I work from Nashik. Before building anything, I study how your business really runs, find where time, money and customers are lost, and design the right solution. Then I build it with my team at Mulsetu: a website, an app, an AI agent, WhatsApp automation or custom software. The first consultation is free and takes 20 minutes.",
+    who: ["Agri and agri-processing businesses", "Manufacturers and MIDC units", "Clinics and hospitals", "Schools, colleges and coaching classes", "Shops, distributors and traders", "Hotels, travel and tourism", "Local startups and first-time founders"],
+    build: [
+      { icon: "🌾", name: "Agri and dairy software", text: "Marketplaces, bidding platforms and farm-to-market systems. Mulsetu started as an agritech bidding marketplace for farmers and traders, and I built Dairy OS, which runs a dairy from collection to reporting." },
+      { icon: "🏭", name: "Custom software and ERP", text: "Replace spreadsheets and paper registers with software built around how your factory, shop or institute really works." },
+      { icon: "💬", name: "WhatsApp automation", text: "Instant replies to enquiries, lead qualification, reminders and follow-ups, so no customer waits hours for an answer." },
+      { icon: "📞", name: "AI voice and calling agents", text: "An agent that answers calls after hours, books appointments and qualifies leads for clinics, classes and service businesses." },
+      { icon: "🌐", name: "Websites and mobile apps", text: "A fast website with enquiry forms, WhatsApp and booking, and iOS and Android apps with the admin panel behind them." },
+      { icon: "🧭", name: "Solution architecture", text: "A process map of your business, ranked quick wins, a blueprint, a roadmap and a fixed quote, before a single line of code." },
+    ],
+    proof: ["Mulsetu Agrotech: agritech bidding marketplace for farmers and traders", "Dairy OS: digitises a whole dairy operation", "Precision agriculture AI: soil sensors and ML for crops and pests (patent filed)", "Educational ERP: admissions to academics for institutes", "Growwmatics: AI that keeps local businesses active on Google and answers their leads on WhatsApp, 24/7"],
+    faq: [
+      { q: "Do you work with businesses in Nashik in person?", a: "I live and work in Nashik, and I also work in Pune and remotely with clients worldwide. Most of the work runs smoothly over video calls and WhatsApp. Tell me what you need on the free consultation and we decide how to meet." },
+      { q: "I run a small business in Nashik. Is this too big for me?", a: "No. The first step is a free 20-minute consultation where I look at how you work today and say honestly what is worth automating. Sometimes the answer is a small first version, or smarter use of tools you already have." },
+      { q: "How much will it cost?", a: "It depends on the scope, so there is no one price. After the free consultation you get a written plan, a timeline and a fixed quote." },
+    ],
+  },
+  {
+    slug: "pune", name: "Pune", other: { slug: "nashik", name: "Nashik" },
+    title: "Startup founder, AI product builder and solution architect in Pune",
+    description: "Sarvesh Gadkari works in Pune: a startup founder, AI product builder and business solution architect. MVPs, AI agents, apps, automation and startup mentoring for Pune businesses and founders. Free first consultation.",
+    h1: "Startup founder, AI product builder and solution architect in Pune",
+    lede: "I work in Pune and Nashik. I study how your business really runs, design the right solution, and build it: MVPs, AI agents, apps, WhatsApp automation and custom software. I also mentor students and early-stage founders. The first consultation is free and takes 20 minutes.",
+    who: ["Early-stage startups and first-time founders", "IT and services companies", "Manufacturers and engineering firms", "Education and training institutes", "Clinics, agencies and professional services", "Students building real products", "Incubators, colleges and communities"],
+    build: [
+      { icon: "🚀", name: "MVPs and SaaS", text: "From idea to a launch-ready web or mobile product in about 4 weeks, with login, payments and an admin panel." },
+      { icon: "🤖", name: "AI agents and chatbots", text: "Agents that research, follow up, write and report for you, around the clock." },
+      { icon: "📞", name: "AI voice and calling agents", text: "Answer calls after hours, book appointments and qualify leads in natural speech." },
+      { icon: "💬", name: "WhatsApp automation", text: "Instant replies, lead qualification and reminders, handed to your CRM or team." },
+      { icon: "🧭", name: "Solution architecture", text: "I map how your business works, find what to fix, and give you a blueprint, roadmap and fixed quote." },
+      { icon: "🎓", name: "Startup mentoring", text: "I mentor students and early-stage founders on building real products with AI. Students can register on the Students page." },
+    ],
+    proof: ["TrackMyStartup: as CTO I took it from zero to production in under 3 months; it reached 500+ startups and 100+ investors in 30+ countries", "Growwmatics: AI for local businesses, where I am CTO now", "Guest speaker at PCCOE Pune, IT Department", "Speaker at IEEE Pune Section Congress 2026", "Presented Growwmatics at Global Maratha Business Expo 2026, Pune", "Student of the Year and Innovation Excellence Award, PCCOE Pune"],
+    faq: [
+      { q: "Do you mentor startup founders and students in Pune?", a: "Yes. I mentor students and early-stage founders on building real products and startups with AI, and I have spoken at PCCOE Pune and the IEEE Pune Section Congress. Students can register on the Students page. I decide personally who I mentor after reading their details." },
+      { q: "Can you build an MVP for my Pune startup?", a: "Yes. A launch-ready MVP web or mobile app typically takes about 4 weeks after the scope is agreed. Start with the free 20-minute consultation and you get a written plan and a fixed quote." },
+      { q: "Do you work in Pune in person or remotely?", a: "I work from Pune and Nashik, and remotely with clients worldwide, with overlap in your time zone. Most work runs over video calls and WhatsApp." },
+    ],
+  },
 ];
 
 export const skills = [
@@ -440,7 +497,7 @@ export function knowledge(): string {
   const w = work.map(x => `- ${x.name}${x.note ? ` (${x.note})` : ""}: ${x.what}${x.url ? ` ${x.url}` : ""}`).join("\n");
   const p = packages.map(x => `- ${x.name}, ${x.price}: ${x.points.join("; ")}`).join("\n");
   return `# ${person.name}
-${person.role}. Based in ${person.city} (IST, UTC+5:30). Contracts through ${person.company}.
+${person.role}. Works from ${person.base}, and remotely with clients worldwide (IST, UTC+5:30). Contracts through ${person.company}.
 ${person.sub}
 Headline: ${person.headline}
 Promise: ${person.promise}
@@ -454,6 +511,7 @@ ${clients.map(c => `- ${c.name} (${c.where}): ${c.what}${c.url ? ` ${c.url}` : "
 - Updates (${person.web}/updates): the journey in photos and videos: events, talks, awards, mentoring and the startup journey, with filters.
 - Students (${person.web}/students): students Sarvesh mentors on building real products with AI. A student can register there with name, designation, project and status; only name, designation, project and status are shown publicly, phone and email stay private.
 - Mail Sender (${person.web}/mail-sender): free Mac and Windows app download with install guides (see PRODUCTS).
+- Nashik (${person.web}/nashik) and Pune (${person.web}/pune): what he builds for businesses and founders in each city. He works from Nashik and Pune, and remotely worldwide.
 - Resume (${person.web}/resume): his CV as a PDF.
 - The AI chat and live voice call (this assistant), and a free first consultation booking.
 
