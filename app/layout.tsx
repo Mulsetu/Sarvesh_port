@@ -2,11 +2,19 @@ import type { Metadata, Viewport } from "next";
 import "./globals.css";
 import "./sections.css";
 import { person } from "@/content/profile";
+import { SITE, title, description, keywords, jsonLd } from "@/lib/seo";
 
 export const metadata: Metadata = {
-  title: `${person.name} — Startup CTO & AI product engineer`,
-  description: person.sub,
-  openGraph: { title: person.name, description: person.headline, type: "website" },
+  metadataBase: new URL(SITE),
+  title: { default: title, template: `%s | ${person.name}` },
+  description,
+  keywords,
+  authors: [{ name: person.name, url: SITE }],
+  creator: person.name,
+  alternates: { canonical: "/" },
+  robots: { index: true, follow: true, googleBot: { index: true, follow: true, "max-image-preview": "large", "max-snippet": -1, "max-video-preview": -1 } },
+  openGraph: { title, description, url: SITE, siteName: person.name, type: "website", locale: "en_IN" },
+  twitter: { card: "summary_large_image", title, description },
 };
 
 export const viewport: Viewport = { width: "device-width", initialScale: 1, themeColor: "#1d6848" };
@@ -24,7 +32,10 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         />
         <script dangerouslySetInnerHTML={{ __html: "var d=document.documentElement;d.classList.add('js');var t=null;try{t=localStorage.getItem('theme')}catch(e){}if(t!=='light'&&location.pathname.indexOf('/resume')!==0)d.dataset.theme='dark'" }} />
       </head>
-      <body>{children}</body>
+      <body>
+        <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd()).replace(/</g, "\\u003c") }} />
+        {children}
+      </body>
     </html>
   );
 }

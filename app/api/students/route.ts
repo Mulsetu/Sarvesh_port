@@ -1,5 +1,5 @@
 import { limited } from "@/lib/ratelimit";
-import { sameOrigin, forbidden } from "@/lib/guard";
+import { sameOrigin, forbidden, overBudget, readJson } from "@/lib/guard";
 import { addStudent, cleanStudent } from "@/lib/students";
 
 export const dynamic = "force-dynamic";
@@ -10,8 +10,9 @@ export async function POST(req: Request) {
   if (limited(req, 5, 60 * 60 * 1000, "students")) {
     return Response.json({ error: "Too many registrations from this network. Please try again later." }, { status: 429 });
   }
-  let body: Record<string, unknown>;
-  try { body = await req.json(); } catch { return Response.json({ error: "Bad request." }, { status: 400 }); }
+  if (overBudget("students", 150, 60 * 60 * 1000)) return Response.json({ error: "Too many registrations right now. Please try again later." }, { status: 429 });
+  const body = await readJson(req, 8_000);
+  if (!body) return Response.json({ error: "Bad request." }, { status: 400 });
   if (body.website) return Response.json({ ok: true }); // honeypot: bots fill the hidden field
   const c = cleanStudent(body);
   if (!c.ok) return Response.json({ error: c.error }, { status: 400 });

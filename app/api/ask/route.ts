@@ -1,6 +1,6 @@
 import { budgetOptions, timelineOptions } from "@/content/ai-training";
 import { limited } from "@/lib/ratelimit";
-import { sameOrigin, redactSecrets, overBudget, forbidden, busy } from "@/lib/guard";
+import { sameOrigin, redactSecrets, overBudget, forbidden, busy, readJson } from "@/lib/guard";
 import { GEMINI_BASE, geminiKey, blockedOnFreeTier } from "@/lib/gemini";
 import { cleanLead } from "@/lib/leads";
 import { salesPrompt, extractLead, updateLead, cleanMessages, sessionId, type Msg } from "@/lib/sales";
@@ -37,8 +37,8 @@ export async function POST(req: Request) {
   if (limited(req, 40, 10 * 60 * 1000, "ask")) return Response.json({ error: "rate_limited" }, { status: 429 });
 
   if (overBudget("ask", 1500, 60 * 60 * 1000)) return busy();
-  let body: { messages?: unknown; session?: unknown; lead?: Record<string, unknown>; notified?: boolean };
-  try { body = await req.json(); } catch { return Response.json({ error: "bad_request" }, { status: 400 }); }
+  const body = (await readJson(req, 60_000)) as { messages?: unknown; session?: unknown; lead?: Record<string, unknown>; notified?: boolean } | null;
+  if (!body) return Response.json({ error: "bad_request" }, { status: 400 });
 
   const messages = cleanMessages(body.messages);
   if (!messages.length || messages[messages.length - 1].role !== "user") return Response.json({ error: "bad_request" }, { status: 400 });

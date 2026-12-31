@@ -1,5 +1,5 @@
 import { limited } from "@/lib/ratelimit";
-import { sameOrigin, overBudget, forbidden, busy } from "@/lib/guard";
+import { sameOrigin, overBudget, forbidden, busy, readJson } from "@/lib/guard";
 import { geminiKey } from "@/lib/gemini";
 import { updateLead, cleanMessages, sessionId } from "@/lib/sales";
 
@@ -13,8 +13,8 @@ export async function POST(req: Request) {
   if (!key) return Response.json({ error: "not_configured" }, { status: 503 });
   if (limited(req, 80, 10 * 60 * 1000, "lead")) return Response.json({ error: "rate_limited" }, { status: 429 });
   if (overBudget("lead", 1500, 60 * 60 * 1000)) return busy();
-  let body: { messages?: unknown; session?: unknown; lead?: Record<string, unknown>; notified?: boolean };
-  try { body = await req.json(); } catch { return Response.json({ error: "bad_request" }, { status: 400 }); }
+  const body = (await readJson(req, 150_000)) as { messages?: unknown; session?: unknown; lead?: Record<string, unknown>; notified?: boolean } | null;
+  if (!body) return Response.json({ error: "bad_request" }, { status: 400 });
   const messages = cleanMessages(body.messages, 60);
   const session = sessionId(body.session);
   if (!messages.some(m => m.role === "user") || !session) return Response.json({ error: "bad_request" }, { status: 400 });

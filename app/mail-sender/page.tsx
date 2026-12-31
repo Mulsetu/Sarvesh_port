@@ -11,6 +11,7 @@ import { person } from "@/content/profile";
 export const metadata: Metadata = {
   title: `Mail Sender: download for Windows and Mac — ${person.name}`,
   description: "Send a personal one-to-one email to everyone on your list, from your own mailbox. Free desktop app for Windows and Mac.",
+  alternates: { canonical: "/mail-sender" },
 };
 
 export default function MailSenderPage() {

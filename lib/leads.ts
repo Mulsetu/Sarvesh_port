@@ -101,7 +101,7 @@ async function toWebhook(lead: Lead, chat: { role: string; text: string }[], sou
     lead.meeting && `📅 Call requested: ${lead.meeting} (confirm and email the invite)`,
   ].filter(Boolean).join("\n");
   const transcript = chat.map(c => `${c.role === "visitor" ? "Visitor" : "AI"}: ${c.text}`).join("\n").slice(-6000);
-  const payload = url.includes("discord.com") ? { content: text.slice(0, 1900) }
+  const payload = url.includes("discord.com") ? { content: text.slice(0, 1900), allowed_mentions: { parse: [] } } // a visitor can never make the alert ping @everyone
     : url.includes("hooks.slack.com") ? { text }
     : { at: new Date().toISOString(), ...lead, transcript };
   try {

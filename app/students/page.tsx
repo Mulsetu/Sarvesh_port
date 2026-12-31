@@ -12,6 +12,7 @@ import { person } from "@/content/profile";
 export const metadata: Metadata = {
   title: `Mentored students — ${person.name}`,
   description: "Students mentored by Sarvesh Gadkari, their projects and where each project stands.",
+  alternates: { canonical: "/students" },
 };
 
 const fmt = (d: string) => new Date(d).toLocaleDateString("en-IN", { day: "numeric", month: "short", year: "numeric" });

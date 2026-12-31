@@ -4,6 +4,7 @@ import { knowledge, person } from "@/content/profile";
 import { voice, leadTypes, faqs, budgetOptions, timelineOptions, neverDo, products } from "@/content/ai-training";
 import { GEMINI_BASE } from "@/lib/gemini";
 import { saveLead, cleanLead, mergeLead, isComplete, type Lead } from "@/lib/leads";
+import { overBudget } from "@/lib/guard";
 
 export type Msg = { role: "user" | "assistant"; content: string };
 
@@ -154,7 +155,7 @@ const LEAD_SCHEMA = {
 };
 const EXTRACT = `Read this conversation between a website visitor and "AI Sarvesh" (an AI sales assistant for a software engineer). It may be a typed chat or a transcript of a voice call (spoken emails look like "john at gmail dot com": write them as john@gmail.com).
 Return ONLY what the VISITOR said or clearly confirmed about themselves. Use "" when unknown. Never guess or invent.
-- type: project (wants something built, fixed or improved: website, app, AI, automation, software), consulting (wants ADVICE only: strategy, reviews, architecture; ALSO mentoring or startup guidance, investor, incubator or ecosystem collaboration, and speaker invitations: start the need with Mentoring:, Startup ecosystem: or Speaker invite: for those), team (wants to hire developers), job (wants to hire Sarvesh himself), or unknown. Asking for a portfolio walkthrough or tour is NOT consulting; judge by what they want for their own business.
+- type: project (wants something built, fixed or improved: website, app, AI, automation, software), consulting (wants ADVICE only: strategy, reviews, architecture; ALSO mentoring or startup guidance, investor, incubator or ecosystem collaboration, and speaker invitations: start the need with Mentoring:, Startup ecosystem: or Speaker invite: for those), team (wants to hire developers), job (a company or recruiter wants to HIRE Sarvesh himself for a role; a developer who is just chatting, asking tech questions, or looking for work themselves is NOT job: use unknown), or unknown. Asking for a portfolio walkthrough or tour is NOT consulting; judge by what they want for their own business.
 - name: the visitor's own name. email, phone (with country code if given), company, country.
 - need: one short line summarising THEIR business need (for job: the role and company). Don't mention the portfolio tour.
 - budget: the budget the visitor chose or said. timeline: when they need it.
@@ -218,7 +219,8 @@ export async function updateLead(opts: {
   const complete = isComplete(lead);
   let notified = opts.notified;
   if (opts.session && (changed || complete)) {
-    const notify = complete && (!notified || (!!lead.meeting && lead.meeting !== known.meeting));
+    // At most 40 alerts an hour in total: a script faking leads can fill the table, but cannot flood your phone.
+    const notify = complete && (!notified || (!!lead.meeting && lead.meeting !== known.meeting)) && !overBudget("notify", 40, 60 * 60 * 1000);
     await saveLead(opts.session, lead, opts.messages, notify, opts.source);
     if (notify) notified = true;
   }

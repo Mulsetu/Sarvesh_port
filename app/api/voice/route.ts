@@ -1,5 +1,5 @@
 import { limited } from "@/lib/ratelimit";
-import { sameOrigin, overBudget, forbidden } from "@/lib/guard";
+import { sameOrigin, overBudget, forbidden, readJson } from "@/lib/guard";
 import { GEMINI_BASE, geminiKey, blockedOnFreeTier } from "@/lib/gemini";
 
 export const dynamic = "force-dynamic";
@@ -18,7 +18,7 @@ export async function POST(req: Request) {
 
   if (overBudget("tts", 600, 60 * 60 * 1000)) return Response.json({ error: "busy" }, { status: 404 });
   let text = "";
-  try { text = String((await req.json()).text || "").slice(0, 900).trim(); } catch { /* empty */ }
+  text = String((await readJson(req, 4_000))?.text || "").slice(0, 900).trim();
   if (!text) return Response.json({ error: "bad_request" }, { status: 400 });
 
   const model = process.env.GEMINI_TTS_MODEL || "gemini-3.8-flash-tts";

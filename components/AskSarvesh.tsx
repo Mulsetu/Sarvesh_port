@@ -376,7 +376,7 @@ export default function AskSarvesh() {
             <svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><path d="M3 10h13M11 4l6 6-6 6" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" /></svg>
           </button>
         </form>
-        <p className="fine">It&apos;s an AI, so it can make mistakes. The real Sarvesh reads every enquiry.</p>
+        <p className="fine">It&apos;s an AI, so it can make mistakes. Chats are saved so the real Sarvesh can read and follow up.</p>
       </div>
       <button className={`fab${open ? " open" : ""}`} aria-expanded={open} aria-label={open ? "Close AI Sarvesh" : "Talk to AI Sarvesh"} onClick={() => { if (open) { endCall(); setOpen(false); } else startCall(); }}>
         {open ? <span className="xx" aria-hidden="true">×</span> : <>{avatar}<span className="online" aria-hidden="true" /></>}

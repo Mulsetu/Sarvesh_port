@@ -4,7 +4,8 @@ const hits = new Map<string, { n: number; reset: number }>();
 
 // `bucket` keeps each feature's count separate (chatting doesn't use up voice calls).
 export function limited(req: Request, max: number, windowMs: number, bucket = "default"): boolean {
-  const ip = `${bucket}:${(req.headers.get("x-forwarded-for") || "").split(",")[0].trim() || "local"}`;
+  const who = req.headers.get("x-vercel-forwarded-for") || req.headers.get("x-real-ip") || req.headers.get("x-forwarded-for") || "";
+  const ip = `${bucket}:${who.split(",")[0].trim() || "local"}`;
   const now = Date.now();
   const h = hits.get(ip);
   if (!h || now > h.reset) {

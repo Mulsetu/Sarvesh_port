@@ -27,5 +27,17 @@ export function overBudget(bucket: string, max: number, windowMs: number): boole
   return b.n > max;
 }
 
+// Read a JSON body, but refuse anything bigger than `max` bytes (so nobody can send us a huge payload).
+export async function readJson(req: Request, max: number): Promise<Record<string, unknown> | null> {
+  const declared = Number(req.headers.get("content-length") || 0);
+  if (declared > max) return null;
+  try {
+    const text = await req.text();
+    if (text.length > max) return null;
+    const v = JSON.parse(text);
+    return v && typeof v === "object" && !Array.isArray(v) ? v : null;
+  } catch { return null; }
+}
+
 export const forbidden = () => Response.json({ error: "forbidden" }, { status: 403 });
 export const busy = () => Response.json({ error: "busy" }, { status: 503 });
